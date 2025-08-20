@@ -1,0 +1,379 @@
+============================================================================
+Starting Jprogdyn Molecular Dynamics Calculation
+============================================================================
+Job Information:
+  Job ID: 34788
+  Node: n003
+  CPUs allocated: 36
+  Memory allocated: M
+  Start time: Wed Aug 20 12:35:39 PM PDT 2025
+  Working directory: /home/kshare/Jprogdyn/Jprog2/Jprogdyn/tutorials
+
+Setting up conda environment...
+  Java and Maven setup:
+  Java version: openjdk version "23.0.2-internal" 2025-01-21
+  Java location: /home/kshare/.conda/envs/Jprogdyn_env/bin/java
+  Maven version: Apache Maven 3.9.11 (595b52212b8d5ae3e6617c313b7f295719caec64)
+  Maven location: /home/kshare/.conda/envs/Jprogdyn_env/bin/mvn
+
+Setting up Gaussian environment...
+  Gaussian scratch directory created: /tmp/kshare/g16Scratch_34788
+  Gaussian environment loaded from: /opt/g16/bsd/g16.profile
+
+Threading setup:
+  OMP_NUM_THREADS: 36
+
+Verifying Jprogdyn setup...
+  ✓ Configuration file found: Oxygen.config
+  ✓ run_gaussian.sh found and is executable: ../gaussian/run_gaussian.sh
+  ✓ Frequency file found: ../test_files/freq_hpmodes_Oxygen.log
+
+Verifying Maven and project structure...
+  ✓ Maven found: /home/kshare/.conda/envs/Jprogdyn_env/bin/mvn
+Navigating to Jprogdyn project root...
+  ✓ Found pom.xml in: /home/kshare/Jprogdyn/Jprog2/Jprogdyn
+  ✓ Config file accessible at: tutorials/Oxygen.config
+
+Creating necessary directories...
+  ✓ Directories created/verified
+
+============================================================================
+Starting Jprogdyn Trajectory Calculation
+============================================================================
+Configuration: Oxygen.config
+Expected runtime: Several hours to days (depends on system size)
+Progress will be saved in checkpoints/ directory every few steps
+
+Apache Maven 3.9.11 (595b52212b8d5ae3e6617c313b7f295719caec64)
+Maven home: /home/kshare/.conda/envs/Jprogdyn_env/opt/maven
+Java version: 23.0.2-internal, vendor: N/A, runtime: /net/fs001.hsf.cluster.pssclabs.com/home/kshare/.conda/envs/Jprogdyn_env/lib/jvm
+Default locale: en_US, platform encoding: UTF-8
+OS name: "linux", version: "5.14.0-570.32.1.el9_6.x86_64", arch: "amd64", family: "unix"
+[DEBUG] Created new class realm maven.api
+[DEBUG] Importing foreign packages into class realm maven.api
+[DEBUG]   Imported: javax.annotation.* < plexus.core
+[DEBUG]   Imported: javax.annotation.security.* < plexus.core
+[DEBUG]   Imported: javax.inject.* < plexus.core
+[DEBUG]   Imported: org.apache.maven.* < plexus.core
+[DEBUG]   Imported: org.apache.maven.artifact < plexus.core
+[DEBUG]   Imported: org.apache.maven.classrealm < plexus.core
+[DEBUG]   Imported: org.apache.maven.cli < plexus.core
+[DEBUG]   Imported: org.apache.maven.configuration < plexus.core
+[DEBUG]   Imported: org.apache.maven.exception < plexus.core
+[DEBUG]   Imported: org.apache.maven.execution < plexus.core
+[DEBUG]   Imported: org.apache.maven.execution.scope < plexus.core
+[DEBUG]   Imported: org.apache.maven.graph < plexus.core
+[DEBUG]   Imported: org.apache.maven.lifecycle < plexus.core
+[DEBUG]   Imported: org.apache.maven.model < plexus.core
+[DEBUG]   Imported: org.apache.maven.monitor < plexus.core
+[DEBUG]   Imported: org.apache.maven.plugin < plexus.core
+[DEBUG]   Imported: org.apache.maven.profiles < plexus.core
+[DEBUG]   Imported: org.apache.maven.project < plexus.core
+[DEBUG]   Imported: org.apache.maven.reporting < plexus.core
+[DEBUG]   Imported: org.apache.maven.repository < plexus.core
+[DEBUG]   Imported: org.apache.maven.rtinfo < plexus.core
+[DEBUG]   Imported: org.apache.maven.settings < plexus.core
+[DEBUG]   Imported: org.apache.maven.toolchain < plexus.core
+[DEBUG]   Imported: org.apache.maven.usability < plexus.core
+[DEBUG]   Imported: org.apache.maven.wagon.* < plexus.core
+[DEBUG]   Imported: org.apache.maven.wagon.authentication < plexus.core
+[DEBUG]   Imported: org.apache.maven.wagon.authorization < plexus.core
+[DEBUG]   Imported: org.apache.maven.wagon.events < plexus.core
+[DEBUG]   Imported: org.apache.maven.wagon.observers < plexus.core
+[DEBUG]   Imported: org.apache.maven.wagon.proxy < plexus.core
+[DEBUG]   Imported: org.apache.maven.wagon.repository < plexus.core
+[DEBUG]   Imported: org.apache.maven.wagon.resource < plexus.core
+[DEBUG]   Imported: org.codehaus.classworlds < plexus.core
+[DEBUG]   Imported: org.codehaus.plexus.* < plexus.core
+[DEBUG]   Imported: org.codehaus.plexus.classworlds < plexus.core
+[DEBUG]   Imported: org.codehaus.plexus.component < plexus.core
+[DEBUG]   Imported: org.codehaus.plexus.configuration < plexus.core
+[DEBUG]   Imported: org.codehaus.plexus.container < plexus.core
+[DEBUG]   Imported: org.codehaus.plexus.context < plexus.core
+[DEBUG]   Imported: org.codehaus.plexus.lifecycle < plexus.core
+[DEBUG]   Imported: org.codehaus.plexus.logging < plexus.core
+[DEBUG]   Imported: org.codehaus.plexus.personality < plexus.core
+[DEBUG]   Imported: org.codehaus.plexus.util.xml.Xpp3Dom < plexus.core
+[DEBUG]   Imported: org.codehaus.plexus.util.xml.pull.XmlPullParser < plexus.core
+[DEBUG]   Imported: org.codehaus.plexus.util.xml.pull.XmlPullParserException < plexus.core
+[DEBUG]   Imported: org.codehaus.plexus.util.xml.pull.XmlSerializer < plexus.core
+[DEBUG]   Imported: org.eclipse.aether.* < plexus.core
+[DEBUG]   Imported: org.eclipse.aether.artifact < plexus.core
+[DEBUG]   Imported: org.eclipse.aether.collection < plexus.core
+[DEBUG]   Imported: org.eclipse.aether.deployment < plexus.core
+[DEBUG]   Imported: org.eclipse.aether.graph < plexus.core
+[DEBUG]   Imported: org.eclipse.aether.impl < plexus.core
+[DEBUG]   Imported: org.eclipse.aether.installation < plexus.core
+[DEBUG]   Imported: org.eclipse.aether.internal.impl < plexus.core
+[DEBUG]   Imported: org.eclipse.aether.metadata < plexus.core
+[DEBUG]   Imported: org.eclipse.aether.repository < plexus.core
+[DEBUG]   Imported: org.eclipse.aether.resolution < plexus.core
+[DEBUG]   Imported: org.eclipse.aether.spi < plexus.core
+[DEBUG]   Imported: org.eclipse.aether.transfer < plexus.core
+[DEBUG]   Imported: org.eclipse.aether.util < plexus.core
+[DEBUG]   Imported: org.eclipse.aether.version < plexus.core
+[DEBUG]   Imported: org.fusesource.jansi.* < plexus.core
+[DEBUG]   Imported: org.slf4j.* < plexus.core
+[DEBUG]   Imported: org.slf4j.event.* < plexus.core
+[DEBUG]   Imported: org.slf4j.helpers.* < plexus.core
+[DEBUG]   Imported: org.slf4j.spi.* < plexus.core
+[DEBUG] Populating class realm maven.api
+[DEBUG] Created adapter factory; available factories [file-lock, rwlock-local, semaphore-local, noop]; available name mappers [discriminating, file-gav, file-hgav, file-static, gav, static]
+[INFO] Error stacktraces are turned on.
+[DEBUG] Message scheme: color
+[DEBUG] Message styles: debug info warning error success failure strong mojo project
+[DEBUG] Reading global settings from /home/kshare/.conda/envs/Jprogdyn_env/opt/maven/conf/settings.xml
+[DEBUG] Reading user settings from /home/kshare/.m2/settings.xml
+[DEBUG] Reading global toolchains from /home/kshare/.conda/envs/Jprogdyn_env/opt/maven/conf/toolchains.xml
+[DEBUG] Reading user toolchains from /home/kshare/.m2/toolchains.xml
+[DEBUG] Using local repository at /home/kshare/.m2/repository
+[DEBUG] Using manager EnhancedLocalRepositoryManager with priority 10.0 for /home/kshare/.m2/repository
+[INFO] Scanning for projects...
+[DEBUG] Extension realms for project edu.harvard.chemistry.ekwan:Jprogdyn:jar:1.0-SNAPSHOT: (none)
+[DEBUG] Looking up lifecycle mappings for packaging jar from ClassRealm[plexus.core, parent: null]
+[DEBUG] Resolving plugin prefix exec from [org.apache.maven.plugins, org.codehaus.mojo]
+[DEBUG] Creating adapter using nameMapper 'gav' and factory 'rwlock-local'
+[DEBUG] Using mirror maven-default-http-blocker (http://0.0.0.0/) for apache.snapshots (http://repository.apache.org/snapshots).
+[DEBUG] Could not find metadata org.apache.maven.plugins/maven-metadata.xml in local (/home/kshare/.m2/repository)
+[DEBUG] Skipped remote request for org.apache.maven.plugins/maven-metadata.xml, locally cached metadata up-to-date
+[DEBUG] Could not find metadata org.codehaus.mojo/maven-metadata.xml in local (/home/kshare/.m2/repository)
+[DEBUG] Skipped remote request for org.codehaus.mojo/maven-metadata.xml, locally cached metadata up-to-date
+[DEBUG] Resolved plugin prefix exec to org.codehaus.mojo:exec-maven-plugin from repository central
+[DEBUG] Could not find metadata org.codehaus.mojo:exec-maven-plugin/maven-metadata.xml in local (/home/kshare/.m2/repository)
+[DEBUG] Skipped remote request for org.codehaus.mojo:exec-maven-plugin/maven-metadata.xml, locally cached metadata up-to-date
+[DEBUG] Resolved plugin version for org.codehaus.mojo:exec-maven-plugin to 3.5.1 from repository central (https://repo.maven.apache.org/maven2, default, releases)
+[DEBUG] === REACTOR BUILD PLAN ================================================
+[DEBUG] Project: edu.harvard.chemistry.ekwan:Jprogdyn:jar:1.0-SNAPSHOT
+[DEBUG] Tasks:   [exec:java]
+[DEBUG] Style:   Regular
+[DEBUG] =======================================================================
+[INFO] 
+[INFO] ----------------< edu.harvard.chemistry.ekwan:Jprogdyn >----------------
+[INFO] Building Jprogdyn 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[DEBUG] Resolving plugin prefix exec from [org.apache.maven.plugins, org.codehaus.mojo]
+[DEBUG] Could not find metadata org.apache.maven.plugins/maven-metadata.xml in local (/home/kshare/.m2/repository)
+[DEBUG] Skipped remote request for org.apache.maven.plugins/maven-metadata.xml, locally cached metadata up-to-date
+[DEBUG] Could not find metadata org.codehaus.mojo/maven-metadata.xml in local (/home/kshare/.m2/repository)
+[DEBUG] Skipped remote request for org.codehaus.mojo/maven-metadata.xml, locally cached metadata up-to-date
+[DEBUG] Resolved plugin prefix exec to org.codehaus.mojo:exec-maven-plugin from repository central
+[DEBUG] Reusing cached resolved plugin version for org.codehaus.mojo:exec-maven-plugin to 3.5.1 from POM null
+[DEBUG] Lifecycle clean -> [pre-clean, clean, post-clean]
+[DEBUG] Lifecycle default -> [validate, initialize, generate-sources, process-sources, generate-resources, process-resources, compile, process-classes, generate-test-sources, process-test-sources, generate-test-resources, process-test-resources, test-compile, process-test-classes, test, prepare-package, package, pre-integration-test, integration-test, post-integration-test, verify, install, deploy]
+[DEBUG] Lifecycle site -> [pre-site, site, post-site, site-deploy]
+[DEBUG] === PROJECT BUILD PLAN ================================================
+[DEBUG] Project:       edu.harvard.chemistry.ekwan:Jprogdyn:1.0-SNAPSHOT
+[DEBUG] Dependencies (collect): []
+[DEBUG] Dependencies (resolve): [test]
+[DEBUG] Repositories (dependencies): [central (https://repo.maven.apache.org/maven2, default, releases)]
+[DEBUG] Repositories (plugins)     : [central (https://repo.maven.apache.org/maven2, default, releases)]
+[DEBUG] -----------------------------------------------------------------------
+[DEBUG] Goal:          org.codehaus.mojo:exec-maven-plugin:3.5.1:java (default-cli)
+[DEBUG] Style:         Regular
+[DEBUG] Configuration: <?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+  <addOutputToClasspath default-value="true">${addOutputToClasspath}</addOutputToClasspath>
+  <addResourcesToClasspath default-value="false">${addResourcesToClasspath}</addResourcesToClasspath>
+  <arguments>${exec.arguments}</arguments>
+  <blockSystemExit default-value="false">${exec.blockSystemExit}</blockSystemExit>
+  <classpathScope default-value="runtime">${exec.classpathScope}</classpathScope>
+  <cleanupDaemonThreads default-value="true">${exec.cleanupDaemonThreads}</cleanupDaemonThreads>
+  <commandlineArgs>${exec.args}</commandlineArgs>
+  <daemonThreadJoinTimeout default-value="15000">${exec.daemonThreadJoinTimeout}</daemonThreadJoinTimeout>
+  <includePluginDependencies default-value="false">${exec.includePluginsDependencies}</includePluginDependencies>
+  <includeProjectDependencies default-value="true">${exec.includeProjectDependencies}</includeProjectDependencies>
+  <keepAlive default-value="false">${exec.keepAlive}</keepAlive>
+  <mainClass>${exec.mainClass}</mainClass>
+  <pluginDependencies default-value="${plugin.artifacts}"/>
+  <preloadCommonPool default-value="0">${exec.preloadCommonPool}</preloadCommonPool>
+  <project default-value="${project}"/>
+  <session default-value="${session}"/>
+  <skip default-value="false">${exec.skip}</skip>
+  <sourceRoot>${sourceRoot}</sourceRoot>
+  <stopUnresponsiveDaemonThreads default-value="false">${exec.stopUnresponsiveDaemonThreads}</stopUnresponsiveDaemonThreads>
+  <testSourceRoot>${testSourceRoot}</testSourceRoot>
+</configuration>
+[DEBUG] =======================================================================
+[DEBUG] Using mirror maven-default-http-blocker (http://0.0.0.0/) for codehaus-snapshots (http://nexus.codehaus.org/snapshots/).
+[DEBUG] Dependency collection stats {ConflictMarker.analyzeTime=405306, ConflictMarker.markTime=66445, ConflictMarker.nodeCount=9, ConflictIdSorter.graphTime=216713, ConflictIdSorter.topsortTime=178568, ConflictIdSorter.conflictIdCount=8, ConflictIdSorter.conflictIdCycleCount=0, ConflictResolver.totalTime=2079423, ConflictResolver.conflictItemCount=8, DfDependencyCollector.collectTime=64176593, DfDependencyCollector.transformTime=4295867}
+[DEBUG] edu.harvard.chemistry.ekwan:Jprogdyn:jar:1.0-SNAPSHOT
+[DEBUG]    junit:junit:jar:3.8.1:test
+[DEBUG]    com.google.guava:guava:jar:23.0:compile
+[DEBUG]       com.google.code.findbugs:jsr305:jar:1.3.9:compile
+[DEBUG]       com.google.errorprone:error_prone_annotations:jar:2.0.18:compile
+[DEBUG]       com.google.j2objc:j2objc-annotations:jar:1.1:compile
+[DEBUG]       org.codehaus.mojo:animal-sniffer-annotations:jar:1.14:compile
+[DEBUG]    org.apache.commons:commons-math3:jar:3.6:compile
+[DEBUG]    commons-io:commons-io:jar:2.6:compile
+[INFO] 
+[INFO] --- exec:3.5.1:java (default-cli) @ Jprogdyn ---
+[DEBUG] Dependency collection stats {ConflictMarker.analyzeTime=49300, ConflictMarker.markTime=46681, ConflictMarker.nodeCount=11, ConflictIdSorter.graphTime=13506, ConflictIdSorter.topsortTime=12684, ConflictIdSorter.conflictIdCount=9, ConflictIdSorter.conflictIdCycleCount=0, ConflictResolver.totalTime=270016, ConflictResolver.conflictItemCount=11, DfDependencyCollector.collectTime=51449829, DfDependencyCollector.transformTime=417103}
+[DEBUG] org.codehaus.mojo:exec-maven-plugin:jar:3.5.1
+[DEBUG]    org.apache.maven.resolver:maven-resolver-util:jar:1.4.1:compile
+[DEBUG]       org.apache.maven.resolver:maven-resolver-api:jar:1.4.1:compile
+[DEBUG]    org.codehaus.plexus:plexus-utils:jar:4.0.2:compile
+[DEBUG]    org.codehaus.plexus:plexus-xml:jar:3.0.1:compile
+[DEBUG]    org.apache.commons:commons-exec:jar:1.5.0:compile
+[DEBUG]    org.ow2.asm:asm:jar:9.8:compile
+[DEBUG]    org.ow2.asm:asm-commons:jar:9.8:compile
+[DEBUG]       org.ow2.asm:asm-tree:jar:9.8:compile
+[DEBUG] Created new class realm plugin>org.codehaus.mojo:exec-maven-plugin:3.5.1
+[DEBUG] Importing foreign packages into class realm plugin>org.codehaus.mojo:exec-maven-plugin:3.5.1
+[DEBUG]   Imported:  < maven.api
+[DEBUG] Populating class realm plugin>org.codehaus.mojo:exec-maven-plugin:3.5.1
+[DEBUG]   Included: org.codehaus.mojo:exec-maven-plugin:jar:3.5.1
+[DEBUG]   Included: org.codehaus.plexus:plexus-utils:jar:4.0.2
+[DEBUG]   Included: org.codehaus.plexus:plexus-xml:jar:3.0.1
+[DEBUG]   Included: org.apache.commons:commons-exec:jar:1.5.0
+[DEBUG]   Included: org.ow2.asm:asm:jar:9.8
+[DEBUG]   Included: org.ow2.asm:asm-commons:jar:9.8
+[DEBUG]   Included: org.ow2.asm:asm-tree:jar:9.8
+[DEBUG] Loading mojo org.codehaus.mojo:exec-maven-plugin:3.5.1:java from plugin realm ClassRealm[plugin>org.codehaus.mojo:exec-maven-plugin:3.5.1, parent: jdk.internal.loader.ClassLoaders$AppClassLoader@764c12b6]
+[DEBUG] Configuring mojo execution 'org.codehaus.mojo:exec-maven-plugin:3.5.1:java:default-cli' with basic configurator -->
+[DEBUG]   (f) addOutputToClasspath = true
+[DEBUG]   (f) addResourcesToClasspath = false
+[DEBUG]   (f) arguments = []
+[DEBUG]   (f) blockSystemExit = false
+[DEBUG]   (f) classpathScope = runtime
+[DEBUG]   (f) cleanupDaemonThreads = true
+[DEBUG]   (f) daemonThreadJoinTimeout = 15000
+[DEBUG]   (f) includePluginDependencies = false
+[DEBUG]   (f) includeProjectDependencies = true
+[DEBUG]   (f) keepAlive = false
+[DEBUG]   (f) mainClass = edu.harvard.chemistry.ekwan.Jprogdyn.Loader
+[DEBUG]   (f) pluginDependencies = [org.codehaus.mojo:exec-maven-plugin:maven-plugin:3.5.1:, org.apache.maven.resolver:maven-resolver-util:jar:1.4.1:compile, org.apache.maven.resolver:maven-resolver-api:jar:1.4.1:compile, org.codehaus.plexus:plexus-utils:jar:4.0.2:compile, org.codehaus.plexus:plexus-xml:jar:3.0.1:compile, org.apache.commons:commons-exec:jar:1.5.0:compile, org.ow2.asm:asm:jar:9.8:compile, org.ow2.asm:asm-commons:jar:9.8:compile, org.ow2.asm:asm-tree:jar:9.8:compile]
+[DEBUG]   (f) preloadCommonPool = 0
+[DEBUG]   (f) project = MavenProject: edu.harvard.chemistry.ekwan:Jprogdyn:1.0-SNAPSHOT @ /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/pom.xml
+[DEBUG]   (f) session = org.apache.maven.execution.MavenSession@ad3324b
+[DEBUG]   (f) skip = false
+[DEBUG]   (f) stopUnresponsiveDaemonThreads = false
+[DEBUG] -- end configuration --
+[DEBUG] Invoking : edu.harvard.chemistry.ekwan.Jprogdyn.Loader.main()
+[DEBUG] Plugin Dependencies will be excluded.
+[DEBUG] Project Dependencies will be included.
+[DEBUG] Collected project artifacts [com.google.guava:guava:jar:23.0:compile, com.google.code.findbugs:jsr305:jar:1.3.9:compile, com.google.errorprone:error_prone_annotations:jar:2.0.18:compile, com.google.j2objc:j2objc-annotations:jar:1.1:compile, org.codehaus.mojo:animal-sniffer-annotations:jar:1.14:compile, org.apache.commons:commons-math3:jar:3.6:compile, commons-io:commons-io:jar:2.6:compile]
+[DEBUG] Collected project classpath [/net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/target/classes]
+[DEBUG] Adding to classpath : /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/target/classes
+[DEBUG] Adding project dependency artifact: guava to classpath
+[DEBUG] Adding project dependency artifact: jsr305 to classpath
+[DEBUG] Adding project dependency artifact: error_prone_annotations to classpath
+[DEBUG] Adding project dependency artifact: j2objc-annotations to classpath
+[DEBUG] Adding project dependency artifact: animal-sniffer-annotations to classpath
+[DEBUG] Adding project dependency artifact: commons-math3 to classpath
+[DEBUG] Adding project dependency artifact: commons-io to classpath
+[DEBUG] joining on thread Thread[#94,edu.harvard.chemistry.ekwan.Jprogdyn.Loader.main(),5,edu.harvard.chemistry.ekwan.Jprogdyn.Loader]
+
+=== Jprogdyn 1.0 ===
+Will read configuration data from tutorials/Oxygen.config.
+Wed Aug 20 12:35:42 PDT 2025
+Loaded configuration data successfully.
+Jprogdyn is running on host n003.
+Will run reaction trajectories.
+[WARNING] 
+java.lang.IllegalArgumentException: error reading positions!
+    at edu.harvard.chemistry.ekwan.Jprogdyn.GaussianOutputFile.<init> (GaussianOutputFile.java:124)
+    at edu.harvard.chemistry.ekwan.Jprogdyn.Loader.main (Loader.java:497)
+    at org.codehaus.mojo.exec.ExecJavaMojo.doMain (ExecJavaMojo.java:371)
+    at org.codehaus.mojo.exec.ExecJavaMojo.doExec (ExecJavaMojo.java:360)
+    at org.codehaus.mojo.exec.ExecJavaMojo.lambda$execute$0 (ExecJavaMojo.java:280)
+    at java.lang.Thread.run (Thread.java:1575)
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  0.591 s
+[INFO] Finished at: 2025-08-20T12:35:42-07:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.codehaus.mojo:exec-maven-plugin:3.5.1:java (default-cli) on project Jprogdyn: An exception occurred while executing the Java class. error reading positions! -> [Help 1]
+org.apache.maven.lifecycle.LifecycleExecutionException: Failed to execute goal org.codehaus.mojo:exec-maven-plugin:3.5.1:java (default-cli) on project Jprogdyn: An exception occurred while executing the Java class. error reading positions!
+    at org.apache.maven.lifecycle.internal.MojoExecutor.doExecute2 (MojoExecutor.java:333)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.doExecute (MojoExecutor.java:316)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.execute (MojoExecutor.java:212)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.execute (MojoExecutor.java:174)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.access$000 (MojoExecutor.java:75)
+    at org.apache.maven.lifecycle.internal.MojoExecutor$1.run (MojoExecutor.java:162)
+    at org.apache.maven.plugin.DefaultMojosExecutionStrategy.execute (DefaultMojosExecutionStrategy.java:39)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.execute (MojoExecutor.java:159)
+    at org.apache.maven.lifecycle.internal.LifecycleModuleBuilder.buildProject (LifecycleModuleBuilder.java:105)
+    at org.apache.maven.lifecycle.internal.LifecycleModuleBuilder.buildProject (LifecycleModuleBuilder.java:73)
+    at org.apache.maven.lifecycle.internal.builder.singlethreaded.SingleThreadedBuilder.build (SingleThreadedBuilder.java:53)
+    at org.apache.maven.lifecycle.internal.LifecycleStarter.execute (LifecycleStarter.java:118)
+    at org.apache.maven.DefaultMaven.doExecute (DefaultMaven.java:261)
+    at org.apache.maven.DefaultMaven.doExecute (DefaultMaven.java:173)
+    at org.apache.maven.DefaultMaven.execute (DefaultMaven.java:101)
+    at org.apache.maven.cli.MavenCli.execute (MavenCli.java:906)
+    at org.apache.maven.cli.MavenCli.doMain (MavenCli.java:283)
+    at org.apache.maven.cli.MavenCli.main (MavenCli.java:206)
+    at jdk.internal.reflect.DirectMethodHandleAccessor.invoke (DirectMethodHandleAccessor.java:103)
+    at java.lang.reflect.Method.invoke (Method.java:580)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.launchEnhanced (Launcher.java:255)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.launch (Launcher.java:201)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.mainWithExitCode (Launcher.java:361)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.main (Launcher.java:314)
+Caused by: org.apache.maven.plugin.MojoExecutionException: An exception occurred while executing the Java class. error reading positions!
+    at org.codehaus.mojo.exec.ExecJavaMojo.execute (ExecJavaMojo.java:349)
+    at org.apache.maven.plugin.DefaultBuildPluginManager.executeMojo (DefaultBuildPluginManager.java:126)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.doExecute2 (MojoExecutor.java:328)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.doExecute (MojoExecutor.java:316)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.execute (MojoExecutor.java:212)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.execute (MojoExecutor.java:174)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.access$000 (MojoExecutor.java:75)
+    at org.apache.maven.lifecycle.internal.MojoExecutor$1.run (MojoExecutor.java:162)
+    at org.apache.maven.plugin.DefaultMojosExecutionStrategy.execute (DefaultMojosExecutionStrategy.java:39)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.execute (MojoExecutor.java:159)
+    at org.apache.maven.lifecycle.internal.LifecycleModuleBuilder.buildProject (LifecycleModuleBuilder.java:105)
+    at org.apache.maven.lifecycle.internal.LifecycleModuleBuilder.buildProject (LifecycleModuleBuilder.java:73)
+    at org.apache.maven.lifecycle.internal.builder.singlethreaded.SingleThreadedBuilder.build (SingleThreadedBuilder.java:53)
+    at org.apache.maven.lifecycle.internal.LifecycleStarter.execute (LifecycleStarter.java:118)
+    at org.apache.maven.DefaultMaven.doExecute (DefaultMaven.java:261)
+    at org.apache.maven.DefaultMaven.doExecute (DefaultMaven.java:173)
+    at org.apache.maven.DefaultMaven.execute (DefaultMaven.java:101)
+    at org.apache.maven.cli.MavenCli.execute (MavenCli.java:906)
+    at org.apache.maven.cli.MavenCli.doMain (MavenCli.java:283)
+    at org.apache.maven.cli.MavenCli.main (MavenCli.java:206)
+    at jdk.internal.reflect.DirectMethodHandleAccessor.invoke (DirectMethodHandleAccessor.java:103)
+    at java.lang.reflect.Method.invoke (Method.java:580)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.launchEnhanced (Launcher.java:255)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.launch (Launcher.java:201)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.mainWithExitCode (Launcher.java:361)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.main (Launcher.java:314)
+Caused by: java.lang.IllegalArgumentException: error reading positions!
+    at edu.harvard.chemistry.ekwan.Jprogdyn.GaussianOutputFile.<init> (GaussianOutputFile.java:124)
+    at edu.harvard.chemistry.ekwan.Jprogdyn.Loader.main (Loader.java:497)
+    at org.codehaus.mojo.exec.ExecJavaMojo.doMain (ExecJavaMojo.java:371)
+    at org.codehaus.mojo.exec.ExecJavaMojo.doExec (ExecJavaMojo.java:360)
+    at org.codehaus.mojo.exec.ExecJavaMojo.lambda$execute$0 (ExecJavaMojo.java:280)
+    at java.lang.Thread.run (Thread.java:1575)
+[ERROR] 
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException
+[DEBUG] Shutting down adapter factory; available factories [file-lock, rwlock-local, semaphore-local, noop]; available name mappers [discriminating, file-gav, file-hgav, file-static, gav, static]
+[DEBUG] Shutting down 'file-lock' factory
+[DEBUG] Shutting down 'rwlock-local' factory
+[DEBUG] Shutting down 'semaphore-local' factory
+[DEBUG] Shutting down 'noop' factory
+
+============================================================================
+Jprogdyn Calculation Completed
+============================================================================
+Status: ✗ FAILED
+Jprogdyn exited with error code: 1
+Check the output above for error messages
+Common issues:
+  - Gaussian setup problems
+  - Memory or disk space issues
+  - Configuration file errors
+Total runtime: 0h 0m 2s
+End time: Wed Aug 20 12:35:42 PM PDT 2025
+
+Cleaning up temporary files...
+  ✓ Gaussian scratch directory cleaned: /tmp/kshare/g16Scratch_34788
+
+============================================================================
+Job Summary
+============================================================================
+Job completed at: Wed Aug 20 12:35:42 PM PDT 2025
+Check the checkpoints/ directory for trajectory results
+Next step: Run analysis phase with job_type : analysis in config file
+============================================================================

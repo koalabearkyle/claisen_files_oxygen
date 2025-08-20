@@ -1,0 +1,757 @@
+============================================================================
+Starting Jprogdyn Molecular Dynamics Calculation
+============================================================================
+Job Information:
+  Job ID: 34766
+  Node: n004
+  CPUs allocated: 36
+  Memory allocated: M
+  Start time: Wed Aug 20 11:25:58 AM PDT 2025
+  Working directory: /home/kshare/Jprogdyn/Jprog2/Jprogdyn/tutorials
+
+Setting up conda environment...
+  Java and Maven setup:
+  Java version: openjdk version "23.0.2-internal" 2025-01-21
+  Java location: /home/kshare/.conda/envs/Jprogdyn_env/bin/java
+  Maven version: Apache Maven 3.9.11 (595b52212b8d5ae3e6617c313b7f295719caec64)
+  Maven location: /home/kshare/.conda/envs/Jprogdyn_env/bin/mvn
+
+Setting up Gaussian environment...
+  Gaussian scratch directory created: /tmp/kshare/g16Scratch_34766
+  Gaussian environment loaded from: /opt/g16/bsd/g16.profile
+
+Threading setup:
+  OMP_NUM_THREADS: 36
+
+Verifying Jprogdyn setup...
+  ✓ Configuration file found: reaction_tutorial_trajectories.config
+  ✓ run_gaussian.sh found and is executable: ../gaussian/run_gaussian.sh
+  ✓ Frequency file found: ../test_files/dinitro_Cl_F-1H2O-ts-b3lyp_d3bj-631+gd-dmf_pcm.out
+
+Verifying Maven and project structure...
+  ✓ Maven found: /home/kshare/.conda/envs/Jprogdyn_env/bin/mvn
+Navigating to Jprogdyn project root...
+  ✓ Found pom.xml in: /home/kshare/Jprogdyn/Jprog2/Jprogdyn
+  ✓ Config file accessible at: tutorials/reaction_tutorial_trajectories.config
+
+Creating necessary directories...
+  ✓ Directories created/verified
+
+============================================================================
+Starting Jprogdyn Trajectory Calculation
+============================================================================
+Configuration: reaction_tutorial_trajectories.config
+Expected runtime: Several hours to days (depends on system size)
+Progress will be saved in checkpoints/ directory every few steps
+
+Apache Maven 3.9.11 (595b52212b8d5ae3e6617c313b7f295719caec64)
+Maven home: /home/kshare/.conda/envs/Jprogdyn_env/opt/maven
+Java version: 23.0.2-internal, vendor: N/A, runtime: /net/fs001.hsf.cluster.pssclabs.com/home/kshare/.conda/envs/Jprogdyn_env/lib/jvm
+Default locale: en_US, platform encoding: UTF-8
+OS name: "linux", version: "5.14.0-570.32.1.el9_6.x86_64", arch: "amd64", family: "unix"
+[DEBUG] Created new class realm maven.api
+[DEBUG] Importing foreign packages into class realm maven.api
+[DEBUG]   Imported: javax.annotation.* < plexus.core
+[DEBUG]   Imported: javax.annotation.security.* < plexus.core
+[DEBUG]   Imported: javax.inject.* < plexus.core
+[DEBUG]   Imported: org.apache.maven.* < plexus.core
+[DEBUG]   Imported: org.apache.maven.artifact < plexus.core
+[DEBUG]   Imported: org.apache.maven.classrealm < plexus.core
+[DEBUG]   Imported: org.apache.maven.cli < plexus.core
+[DEBUG]   Imported: org.apache.maven.configuration < plexus.core
+[DEBUG]   Imported: org.apache.maven.exception < plexus.core
+[DEBUG]   Imported: org.apache.maven.execution < plexus.core
+[DEBUG]   Imported: org.apache.maven.execution.scope < plexus.core
+[DEBUG]   Imported: org.apache.maven.graph < plexus.core
+[DEBUG]   Imported: org.apache.maven.lifecycle < plexus.core
+[DEBUG]   Imported: org.apache.maven.model < plexus.core
+[DEBUG]   Imported: org.apache.maven.monitor < plexus.core
+[DEBUG]   Imported: org.apache.maven.plugin < plexus.core
+[DEBUG]   Imported: org.apache.maven.profiles < plexus.core
+[DEBUG]   Imported: org.apache.maven.project < plexus.core
+[DEBUG]   Imported: org.apache.maven.reporting < plexus.core
+[DEBUG]   Imported: org.apache.maven.repository < plexus.core
+[DEBUG]   Imported: org.apache.maven.rtinfo < plexus.core
+[DEBUG]   Imported: org.apache.maven.settings < plexus.core
+[DEBUG]   Imported: org.apache.maven.toolchain < plexus.core
+[DEBUG]   Imported: org.apache.maven.usability < plexus.core
+[DEBUG]   Imported: org.apache.maven.wagon.* < plexus.core
+[DEBUG]   Imported: org.apache.maven.wagon.authentication < plexus.core
+[DEBUG]   Imported: org.apache.maven.wagon.authorization < plexus.core
+[DEBUG]   Imported: org.apache.maven.wagon.events < plexus.core
+[DEBUG]   Imported: org.apache.maven.wagon.observers < plexus.core
+[DEBUG]   Imported: org.apache.maven.wagon.proxy < plexus.core
+[DEBUG]   Imported: org.apache.maven.wagon.repository < plexus.core
+[DEBUG]   Imported: org.apache.maven.wagon.resource < plexus.core
+[DEBUG]   Imported: org.codehaus.classworlds < plexus.core
+[DEBUG]   Imported: org.codehaus.plexus.* < plexus.core
+[DEBUG]   Imported: org.codehaus.plexus.classworlds < plexus.core
+[DEBUG]   Imported: org.codehaus.plexus.component < plexus.core
+[DEBUG]   Imported: org.codehaus.plexus.configuration < plexus.core
+[DEBUG]   Imported: org.codehaus.plexus.container < plexus.core
+[DEBUG]   Imported: org.codehaus.plexus.context < plexus.core
+[DEBUG]   Imported: org.codehaus.plexus.lifecycle < plexus.core
+[DEBUG]   Imported: org.codehaus.plexus.logging < plexus.core
+[DEBUG]   Imported: org.codehaus.plexus.personality < plexus.core
+[DEBUG]   Imported: org.codehaus.plexus.util.xml.Xpp3Dom < plexus.core
+[DEBUG]   Imported: org.codehaus.plexus.util.xml.pull.XmlPullParser < plexus.core
+[DEBUG]   Imported: org.codehaus.plexus.util.xml.pull.XmlPullParserException < plexus.core
+[DEBUG]   Imported: org.codehaus.plexus.util.xml.pull.XmlSerializer < plexus.core
+[DEBUG]   Imported: org.eclipse.aether.* < plexus.core
+[DEBUG]   Imported: org.eclipse.aether.artifact < plexus.core
+[DEBUG]   Imported: org.eclipse.aether.collection < plexus.core
+[DEBUG]   Imported: org.eclipse.aether.deployment < plexus.core
+[DEBUG]   Imported: org.eclipse.aether.graph < plexus.core
+[DEBUG]   Imported: org.eclipse.aether.impl < plexus.core
+[DEBUG]   Imported: org.eclipse.aether.installation < plexus.core
+[DEBUG]   Imported: org.eclipse.aether.internal.impl < plexus.core
+[DEBUG]   Imported: org.eclipse.aether.metadata < plexus.core
+[DEBUG]   Imported: org.eclipse.aether.repository < plexus.core
+[DEBUG]   Imported: org.eclipse.aether.resolution < plexus.core
+[DEBUG]   Imported: org.eclipse.aether.spi < plexus.core
+[DEBUG]   Imported: org.eclipse.aether.transfer < plexus.core
+[DEBUG]   Imported: org.eclipse.aether.util < plexus.core
+[DEBUG]   Imported: org.eclipse.aether.version < plexus.core
+[DEBUG]   Imported: org.fusesource.jansi.* < plexus.core
+[DEBUG]   Imported: org.slf4j.* < plexus.core
+[DEBUG]   Imported: org.slf4j.event.* < plexus.core
+[DEBUG]   Imported: org.slf4j.helpers.* < plexus.core
+[DEBUG]   Imported: org.slf4j.spi.* < plexus.core
+[DEBUG] Populating class realm maven.api
+[DEBUG] Created adapter factory; available factories [file-lock, rwlock-local, semaphore-local, noop]; available name mappers [discriminating, file-gav, file-hgav, file-static, gav, static]
+[INFO] Error stacktraces are turned on.
+[DEBUG] Message scheme: color
+[DEBUG] Message styles: debug info warning error success failure strong mojo project
+[DEBUG] Reading global settings from /home/kshare/.conda/envs/Jprogdyn_env/opt/maven/conf/settings.xml
+[DEBUG] Reading user settings from /home/kshare/.m2/settings.xml
+[DEBUG] Reading global toolchains from /home/kshare/.conda/envs/Jprogdyn_env/opt/maven/conf/toolchains.xml
+[DEBUG] Reading user toolchains from /home/kshare/.m2/toolchains.xml
+[DEBUG] Using local repository at /home/kshare/.m2/repository
+[DEBUG] Using manager EnhancedLocalRepositoryManager with priority 10.0 for /home/kshare/.m2/repository
+[INFO] Scanning for projects...
+[DEBUG] Extension realms for project edu.harvard.chemistry.ekwan:Jprogdyn:jar:1.0-SNAPSHOT: (none)
+[DEBUG] Looking up lifecycle mappings for packaging jar from ClassRealm[plexus.core, parent: null]
+[DEBUG] Resolving plugin prefix exec from [org.apache.maven.plugins, org.codehaus.mojo]
+[DEBUG] Creating adapter using nameMapper 'gav' and factory 'rwlock-local'
+[DEBUG] Using mirror maven-default-http-blocker (http://0.0.0.0/) for apache.snapshots (http://repository.apache.org/snapshots).
+[DEBUG] Could not find metadata org.apache.maven.plugins/maven-metadata.xml in local (/home/kshare/.m2/repository)
+[DEBUG] Skipped remote request for org.apache.maven.plugins/maven-metadata.xml, locally cached metadata up-to-date
+[DEBUG] Could not find metadata org.codehaus.mojo/maven-metadata.xml in local (/home/kshare/.m2/repository)
+[DEBUG] Skipped remote request for org.codehaus.mojo/maven-metadata.xml, locally cached metadata up-to-date
+[DEBUG] Resolved plugin prefix exec to org.codehaus.mojo:exec-maven-plugin from repository central
+[DEBUG] Could not find metadata org.codehaus.mojo:exec-maven-plugin/maven-metadata.xml in local (/home/kshare/.m2/repository)
+[DEBUG] Skipped remote request for org.codehaus.mojo:exec-maven-plugin/maven-metadata.xml, locally cached metadata up-to-date
+[DEBUG] Resolved plugin version for org.codehaus.mojo:exec-maven-plugin to 3.5.1 from repository central (https://repo.maven.apache.org/maven2, default, releases)
+[DEBUG] === REACTOR BUILD PLAN ================================================
+[DEBUG] Project: edu.harvard.chemistry.ekwan:Jprogdyn:jar:1.0-SNAPSHOT
+[DEBUG] Tasks:   [exec:java]
+[DEBUG] Style:   Regular
+[DEBUG] =======================================================================
+[INFO] 
+[INFO] ----------------< edu.harvard.chemistry.ekwan:Jprogdyn >----------------
+[INFO] Building Jprogdyn 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[DEBUG] Resolving plugin prefix exec from [org.apache.maven.plugins, org.codehaus.mojo]
+[DEBUG] Could not find metadata org.apache.maven.plugins/maven-metadata.xml in local (/home/kshare/.m2/repository)
+[DEBUG] Skipped remote request for org.apache.maven.plugins/maven-metadata.xml, locally cached metadata up-to-date
+[DEBUG] Could not find metadata org.codehaus.mojo/maven-metadata.xml in local (/home/kshare/.m2/repository)
+[DEBUG] Skipped remote request for org.codehaus.mojo/maven-metadata.xml, locally cached metadata up-to-date
+[DEBUG] Resolved plugin prefix exec to org.codehaus.mojo:exec-maven-plugin from repository central
+[DEBUG] Reusing cached resolved plugin version for org.codehaus.mojo:exec-maven-plugin to 3.5.1 from POM null
+[DEBUG] Lifecycle clean -> [pre-clean, clean, post-clean]
+[DEBUG] Lifecycle default -> [validate, initialize, generate-sources, process-sources, generate-resources, process-resources, compile, process-classes, generate-test-sources, process-test-sources, generate-test-resources, process-test-resources, test-compile, process-test-classes, test, prepare-package, package, pre-integration-test, integration-test, post-integration-test, verify, install, deploy]
+[DEBUG] Lifecycle site -> [pre-site, site, post-site, site-deploy]
+[DEBUG] === PROJECT BUILD PLAN ================================================
+[DEBUG] Project:       edu.harvard.chemistry.ekwan:Jprogdyn:1.0-SNAPSHOT
+[DEBUG] Dependencies (collect): []
+[DEBUG] Dependencies (resolve): [test]
+[DEBUG] Repositories (dependencies): [central (https://repo.maven.apache.org/maven2, default, releases)]
+[DEBUG] Repositories (plugins)     : [central (https://repo.maven.apache.org/maven2, default, releases)]
+[DEBUG] -----------------------------------------------------------------------
+[DEBUG] Goal:          org.codehaus.mojo:exec-maven-plugin:3.5.1:java (default-cli)
+[DEBUG] Style:         Regular
+[DEBUG] Configuration: <?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+  <addOutputToClasspath default-value="true">${addOutputToClasspath}</addOutputToClasspath>
+  <addResourcesToClasspath default-value="false">${addResourcesToClasspath}</addResourcesToClasspath>
+  <arguments>${exec.arguments}</arguments>
+  <blockSystemExit default-value="false">${exec.blockSystemExit}</blockSystemExit>
+  <classpathScope default-value="runtime">${exec.classpathScope}</classpathScope>
+  <cleanupDaemonThreads default-value="true">${exec.cleanupDaemonThreads}</cleanupDaemonThreads>
+  <commandlineArgs>${exec.args}</commandlineArgs>
+  <daemonThreadJoinTimeout default-value="15000">${exec.daemonThreadJoinTimeout}</daemonThreadJoinTimeout>
+  <includePluginDependencies default-value="false">${exec.includePluginsDependencies}</includePluginDependencies>
+  <includeProjectDependencies default-value="true">${exec.includeProjectDependencies}</includeProjectDependencies>
+  <keepAlive default-value="false">${exec.keepAlive}</keepAlive>
+  <mainClass>${exec.mainClass}</mainClass>
+  <pluginDependencies default-value="${plugin.artifacts}"/>
+  <preloadCommonPool default-value="0">${exec.preloadCommonPool}</preloadCommonPool>
+  <project default-value="${project}"/>
+  <session default-value="${session}"/>
+  <skip default-value="false">${exec.skip}</skip>
+  <sourceRoot>${sourceRoot}</sourceRoot>
+  <stopUnresponsiveDaemonThreads default-value="false">${exec.stopUnresponsiveDaemonThreads}</stopUnresponsiveDaemonThreads>
+  <testSourceRoot>${testSourceRoot}</testSourceRoot>
+</configuration>
+[DEBUG] =======================================================================
+[DEBUG] Using mirror maven-default-http-blocker (http://0.0.0.0/) for codehaus-snapshots (http://nexus.codehaus.org/snapshots/).
+[DEBUG] Dependency collection stats {ConflictMarker.analyzeTime=428257, ConflictMarker.markTime=66693, ConflictMarker.nodeCount=9, ConflictIdSorter.graphTime=207277, ConflictIdSorter.topsortTime=188085, ConflictIdSorter.conflictIdCount=8, ConflictIdSorter.conflictIdCycleCount=0, ConflictResolver.totalTime=2079475, ConflictResolver.conflictItemCount=8, DfDependencyCollector.collectTime=62576116, DfDependencyCollector.transformTime=4112773}
+[DEBUG] edu.harvard.chemistry.ekwan:Jprogdyn:jar:1.0-SNAPSHOT
+[DEBUG]    junit:junit:jar:3.8.1:test
+[DEBUG]    com.google.guava:guava:jar:23.0:compile
+[DEBUG]       com.google.code.findbugs:jsr305:jar:1.3.9:compile
+[DEBUG]       com.google.errorprone:error_prone_annotations:jar:2.0.18:compile
+[DEBUG]       com.google.j2objc:j2objc-annotations:jar:1.1:compile
+[DEBUG]       org.codehaus.mojo:animal-sniffer-annotations:jar:1.14:compile
+[DEBUG]    org.apache.commons:commons-math3:jar:3.6:compile
+[DEBUG]    commons-io:commons-io:jar:2.6:compile
+[INFO] 
+[INFO] --- exec:3.5.1:java (default-cli) @ Jprogdyn ---
+[DEBUG] Dependency collection stats {ConflictMarker.analyzeTime=47801, ConflictMarker.markTime=47156, ConflictMarker.nodeCount=11, ConflictIdSorter.graphTime=12795, ConflictIdSorter.topsortTime=13421, ConflictIdSorter.conflictIdCount=9, ConflictIdSorter.conflictIdCycleCount=0, ConflictResolver.totalTime=281225, ConflictResolver.conflictItemCount=11, DfDependencyCollector.collectTime=47593760, DfDependencyCollector.transformTime=427722}
+[DEBUG] org.codehaus.mojo:exec-maven-plugin:jar:3.5.1
+[DEBUG]    org.apache.maven.resolver:maven-resolver-util:jar:1.4.1:compile
+[DEBUG]       org.apache.maven.resolver:maven-resolver-api:jar:1.4.1:compile
+[DEBUG]    org.codehaus.plexus:plexus-utils:jar:4.0.2:compile
+[DEBUG]    org.codehaus.plexus:plexus-xml:jar:3.0.1:compile
+[DEBUG]    org.apache.commons:commons-exec:jar:1.5.0:compile
+[DEBUG]    org.ow2.asm:asm:jar:9.8:compile
+[DEBUG]    org.ow2.asm:asm-commons:jar:9.8:compile
+[DEBUG]       org.ow2.asm:asm-tree:jar:9.8:compile
+[DEBUG] Created new class realm plugin>org.codehaus.mojo:exec-maven-plugin:3.5.1
+[DEBUG] Importing foreign packages into class realm plugin>org.codehaus.mojo:exec-maven-plugin:3.5.1
+[DEBUG]   Imported:  < maven.api
+[DEBUG] Populating class realm plugin>org.codehaus.mojo:exec-maven-plugin:3.5.1
+[DEBUG]   Included: org.codehaus.mojo:exec-maven-plugin:jar:3.5.1
+[DEBUG]   Included: org.codehaus.plexus:plexus-utils:jar:4.0.2
+[DEBUG]   Included: org.codehaus.plexus:plexus-xml:jar:3.0.1
+[DEBUG]   Included: org.apache.commons:commons-exec:jar:1.5.0
+[DEBUG]   Included: org.ow2.asm:asm:jar:9.8
+[DEBUG]   Included: org.ow2.asm:asm-commons:jar:9.8
+[DEBUG]   Included: org.ow2.asm:asm-tree:jar:9.8
+[DEBUG] Loading mojo org.codehaus.mojo:exec-maven-plugin:3.5.1:java from plugin realm ClassRealm[plugin>org.codehaus.mojo:exec-maven-plugin:3.5.1, parent: jdk.internal.loader.ClassLoaders$AppClassLoader@764c12b6]
+[DEBUG] Configuring mojo execution 'org.codehaus.mojo:exec-maven-plugin:3.5.1:java:default-cli' with basic configurator -->
+[DEBUG]   (f) addOutputToClasspath = true
+[DEBUG]   (f) addResourcesToClasspath = false
+[DEBUG]   (f) arguments = []
+[DEBUG]   (f) blockSystemExit = false
+[DEBUG]   (f) classpathScope = runtime
+[DEBUG]   (f) cleanupDaemonThreads = true
+[DEBUG]   (f) daemonThreadJoinTimeout = 15000
+[DEBUG]   (f) includePluginDependencies = false
+[DEBUG]   (f) includeProjectDependencies = true
+[DEBUG]   (f) keepAlive = false
+[DEBUG]   (f) mainClass = edu.harvard.chemistry.ekwan.Jprogdyn.Loader
+[DEBUG]   (f) pluginDependencies = [org.codehaus.mojo:exec-maven-plugin:maven-plugin:3.5.1:, org.apache.maven.resolver:maven-resolver-util:jar:1.4.1:compile, org.apache.maven.resolver:maven-resolver-api:jar:1.4.1:compile, org.codehaus.plexus:plexus-utils:jar:4.0.2:compile, org.codehaus.plexus:plexus-xml:jar:3.0.1:compile, org.apache.commons:commons-exec:jar:1.5.0:compile, org.ow2.asm:asm:jar:9.8:compile, org.ow2.asm:asm-commons:jar:9.8:compile, org.ow2.asm:asm-tree:jar:9.8:compile]
+[DEBUG]   (f) preloadCommonPool = 0
+[DEBUG]   (f) project = MavenProject: edu.harvard.chemistry.ekwan:Jprogdyn:1.0-SNAPSHOT @ /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/pom.xml
+[DEBUG]   (f) session = org.apache.maven.execution.MavenSession@ad3324b
+[DEBUG]   (f) skip = false
+[DEBUG]   (f) stopUnresponsiveDaemonThreads = false
+[DEBUG] -- end configuration --
+[DEBUG] Invoking : edu.harvard.chemistry.ekwan.Jprogdyn.Loader.main()
+[DEBUG] Plugin Dependencies will be excluded.
+[DEBUG] Project Dependencies will be included.
+[DEBUG] Collected project artifacts [com.google.guava:guava:jar:23.0:compile, com.google.code.findbugs:jsr305:jar:1.3.9:compile, com.google.errorprone:error_prone_annotations:jar:2.0.18:compile, com.google.j2objc:j2objc-annotations:jar:1.1:compile, org.codehaus.mojo:animal-sniffer-annotations:jar:1.14:compile, org.apache.commons:commons-math3:jar:3.6:compile, commons-io:commons-io:jar:2.6:compile]
+[DEBUG] Collected project classpath [/net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/target/classes]
+[DEBUG] Adding to classpath : /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/target/classes
+[DEBUG] Adding project dependency artifact: guava to classpath
+[DEBUG] Adding project dependency artifact: jsr305 to classpath
+[DEBUG] Adding project dependency artifact: error_prone_annotations to classpath
+[DEBUG] Adding project dependency artifact: j2objc-annotations to classpath
+[DEBUG] Adding project dependency artifact: animal-sniffer-annotations to classpath
+[DEBUG] Adding project dependency artifact: commons-math3 to classpath
+[DEBUG] Adding project dependency artifact: commons-io to classpath
+[DEBUG] joining on thread Thread[#94,edu.harvard.chemistry.ekwan.Jprogdyn.Loader.main(),5,edu.harvard.chemistry.ekwan.Jprogdyn.Loader]
+
+=== Jprogdyn 1.0 ===
+Will read configuration data from tutorials/reaction_tutorial_trajectories.config.
+Wed Aug 20 11:26:01 PDT 2025
+Loaded configuration data successfully.
+Jprogdyn is running on host n004.
+Will run reaction trajectories.
+Read frequency data from /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/test_files/dinitro_Cl_F-1H2O-ts-b3lyp_d3bj-631+gd-dmf_pcm.out (20 atoms, 54 normal modes).
+Generating trajectories...
+   Will write trajectory to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0000.chk.
+   Will write trajectory to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0001.chk.
+   Will write trajectory to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0002.chk.
+   Will write trajectory to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0003.chk.
+Done generating trajectories.
+Running 4 trajectories...
+Initialization attempt 1 of a possible 50
+Initialization attempt 1 of a possible 50
+Initialization attempt 1 of a possible 50
+Initialization attempt 1 of a possible 50
+Relative displacement in mode 0 set from    0% to ZERO because of low frequency!
+Relative displacement in mode 0 set from    0% to ZERO because of low frequency!
+Relative displacement in mode 0 set from    0% to ZERO because of low frequency!
+Relative displacement in mode 0 set from    0% to ZERO because of low frequency!
+Did not displace transition state mode    0 (-373 cm^-1; unscaled -373 cm^-1).  Velocity is positive.
+Did not displace transition state mode    0 (-373 cm^-1; unscaled -373 cm^-1).  Velocity is positive.
+Did not displace transition state mode    0 (-373 cm^-1; unscaled -373 cm^-1).  Velocity is positive.
+Did not displace transition state mode    0 (-373 cm^-1; unscaled -373 cm^-1).  Velocity is positive.
+Selected qc level 3 (0.24 kcal total) for mode    1 (   24 cm^-1; unscaled    24 cm^-1).  Shift is    73% ( 0.77 of a possible  1.05 A).
+Selected qc level 4 (0.31 kcal total) for mode    1 (   24 cm^-1; unscaled    24 cm^-1).  Shift is   -46% (-0.55 of a possible  1.19 A).
+Relative displacement in mode 1 set from  -46% to ZERO because of low frequency!
+Relative displacement in mode 1 set from   73% to ZERO because of low frequency!
+Selected qc level 4 (0.31 kcal total) for mode    1 (   24 cm^-1; unscaled    24 cm^-1).  Shift is    15% ( 0.17 of a possible  1.19 A).
+Relative displacement in mode 1 set from   15% to ZERO because of low frequency!
+Selected qc level 2 (0.33 kcal total) for mode    2 (   46 cm^-1; unscaled    46 cm^-1).  Shift is    58% ( 0.31 of a possible  0.54 A).
+Relative displacement in mode 2 set from   58% to ZERO because of low frequency!
+Selected qc level 0 (0.08 kcal total) for mode    3 (   57 cm^-1; unscaled    57 cm^-1).  Shift is    15% ( 0.03 of a possible  0.20 A).
+Selected qc level 4 (0.31 kcal total) for mode    1 (   24 cm^-1; unscaled    24 cm^-1).  Shift is    45% ( 0.54 of a possible  1.19 A).
+Relative displacement in mode 1 set from   45% to ZERO because of low frequency!
+Selected qc level 3 (0.46 kcal total) for mode    2 (   46 cm^-1; unscaled    46 cm^-1).  Shift is   -42% (-0.26 of a possible  0.64 A).
+Relative displacement in mode 2 set from  -42% to ZERO because of low frequency!
+Selected qc level 2 (0.33 kcal total) for mode    2 (   46 cm^-1; unscaled    46 cm^-1).  Shift is    86% ( 0.46 of a possible  0.54 A).
+Relative displacement in mode 2 set from   86% to ZERO because of low frequency!
+Selected qc level 1 (0.31 kcal total) for mode    4 (   72 cm^-1; unscaled    72 cm^-1).  Shift is   -19% (-0.07 of a possible  0.37 A).
+Selected qc level 0 (0.15 kcal total) for mode    5 (  107 cm^-1; unscaled   107 cm^-1).  Shift is    93% ( 0.18 of a possible  0.20 A).
+Selected qc level 0 (0.19 kcal total) for mode    6 (  130 cm^-1; unscaled   130 cm^-1).  Shift is    12% ( 0.02 of a possible  0.16 A).
+Selected qc level 0 (0.23 kcal total) for mode    7 (  163 cm^-1; unscaled   163 cm^-1).  Shift is   -72% (-0.09 of a possible  0.13 A).
+Selected qc level 0 (0.25 kcal total) for mode    8 (  178 cm^-1; unscaled   178 cm^-1).  Shift is    29% ( 0.05 of a possible  0.18 A).
+Selected qc level 3 (0.57 kcal total) for mode    3 (   57 cm^-1; unscaled    57 cm^-1).  Shift is    14% ( 0.08 of a possible  0.53 A).
+Selected qc level 3 (0.46 kcal total) for mode    2 (   46 cm^-1; unscaled    46 cm^-1).  Shift is   -91% (-0.58 of a possible  0.64 A).
+Relative displacement in mode 2 set from  -91% to ZERO because of low frequency!
+Selected qc level 1 (0.31 kcal total) for mode    4 (   72 cm^-1; unscaled    72 cm^-1).  Shift is   -72% (-0.26 of a possible  0.37 A).
+Selected qc level 1 (0.87 kcal total) for mode    9 (  202 cm^-1; unscaled   202 cm^-1).  Shift is   -76% (-0.19 of a possible  0.25 A).
+Selected qc level 0 (0.31 kcal total) for mode   10 (  218 cm^-1; unscaled   218 cm^-1).  Shift is    12% ( 0.01 of a possible  0.11 A).
+Selected qc level 0 (0.35 kcal total) for mode   11 (  243 cm^-1; unscaled   243 cm^-1).  Shift is   -41% (-0.06 of a possible  0.14 A).
+Selected qc level 0 (0.36 kcal total) for mode   12 (  255 cm^-1; unscaled   255 cm^-1).  Shift is    29% ( 0.10 of a possible  0.34 A).
+Selected qc level 0 (0.39 kcal total) for mode   13 (  274 cm^-1; unscaled   274 cm^-1).  Shift is     3% ( 0.00 of a possible  0.12 A).
+Selected qc level 0 (0.48 kcal total) for mode   14 (  334 cm^-1; unscaled   334 cm^-1).  Shift is    47% ( 0.05 of a possible  0.10 A).
+Selected qc level 2 (0.41 kcal total) for mode    3 (   57 cm^-1; unscaled    57 cm^-1).  Shift is    76% ( 0.34 of a possible  0.45 A).
+Selected qc level 0 (0.50 kcal total) for mode   15 (  348 cm^-1; unscaled   348 cm^-1).  Shift is    25% ( 0.03 of a possible  0.11 A).
+Selected qc level 0 (0.53 kcal total) for mode   16 (  374 cm^-1; unscaled   374 cm^-1).  Shift is   -71% (-0.09 of a possible  0.13 A).
+Selected qc level 0 (0.54 kcal total) for mode   17 (  375 cm^-1; unscaled   375 cm^-1).  Shift is   -27% (-0.07 of a possible  0.26 A).
+Selected qc level 0 (0.63 kcal total) for mode   18 (  439 cm^-1; unscaled   439 cm^-1).  Shift is    87% ( 0.14 of a possible  0.16 A).
+Selected qc level 0 (0.68 kcal total) for mode   19 (  479 cm^-1; unscaled   479 cm^-1).  Shift is    50% ( 0.05 of a possible  0.10 A).
+Selected qc level 0 (0.73 kcal total) for mode   20 (  509 cm^-1; unscaled   509 cm^-1).  Shift is   -19% (-0.02 of a possible  0.09 A).
+Selected qc level 0 (0.78 kcal total) for mode   21 (  542 cm^-1; unscaled   542 cm^-1).  Shift is   -11% (-0.01 of a possible  0.09 A).
+Selected qc level 0 (0.88 kcal total) for mode   22 (  614 cm^-1; unscaled   614 cm^-1).  Shift is   -46% (-0.04 of a possible  0.10 A).
+Selected qc level 0 (0.93 kcal total) for mode   23 (  648 cm^-1; unscaled   648 cm^-1).  Shift is   -47% (-0.04 of a possible  0.09 A).
+Selected qc level 0 (0.98 kcal total) for mode   24 (  689 cm^-1; unscaled   689 cm^-1).  Shift is   -31% (-0.03 of a possible  0.09 A).
+Selected qc level 2 (0.76 kcal total) for mode    5 (  107 cm^-1; unscaled   107 cm^-1).  Shift is    55% ( 0.24 of a possible  0.44 A).
+Selected qc level 0 (1.04 kcal total) for mode   25 (  725 cm^-1; unscaled   725 cm^-1).  Shift is    51% ( 0.11 of a possible  0.21 A).
+Selected qc level 0 (1.06 kcal total) for mode   26 (  745 cm^-1; unscaled   745 cm^-1).  Shift is   -53% (-0.04 of a possible  0.08 A).
+Selected qc level 0 (1.07 kcal total) for mode   27 (  747 cm^-1; unscaled   747 cm^-1).  Shift is   -50% (-0.04 of a possible  0.08 A).
+Selected qc level 0 (1.11 kcal total) for mode   28 (  774 cm^-1; unscaled   774 cm^-1).  Shift is    70% ( 0.05 of a possible  0.07 A).
+Selected qc level 0 (1.15 kcal total) for mode   29 (  807 cm^-1; unscaled   807 cm^-1).  Shift is     0% ( 0.00 of a possible  0.16 A).
+Selected qc level 0 (1.19 kcal total) for mode   30 (  831 cm^-1; unscaled   831 cm^-1).  Shift is    40% ( 0.02 of a possible  0.06 A).
+Selected qc level 0 (1.34 kcal total) for mode   31 (  940 cm^-1; unscaled   940 cm^-1).  Shift is   -31% (-0.02 of a possible  0.08 A).
+Selected qc level 0 (1.36 kcal total) for mode   32 (  951 cm^-1; unscaled   951 cm^-1).  Shift is    50% ( 0.08 of a possible  0.15 A).
+Selected qc level 0 (1.42 kcal total) for mode   33 (  992 cm^-1; unscaled   992 cm^-1).  Shift is   -52% (-0.08 of a possible  0.16 A).
+Selected qc level 0 (1.46 kcal total) for mode   34 ( 1024 cm^-1; unscaled  1024 cm^-1).  Shift is    13% ( 0.01 of a possible  0.06 A).
+Selected qc level 2 (0.51 kcal total) for mode    4 (   72 cm^-1; unscaled    72 cm^-1).  Shift is   -92% (-0.44 of a possible  0.47 A).
+Selected qc level 3 (0.57 kcal total) for mode    3 (   57 cm^-1; unscaled    57 cm^-1).  Shift is    79% ( 0.42 of a possible  0.53 A).
+Selected qc level 0 (1.55 kcal total) for mode   35 ( 1082 cm^-1; unscaled  1082 cm^-1).  Shift is    89% ( 0.11 of a possible  0.12 A).
+Selected qc level 0 (0.15 kcal total) for mode    5 (  107 cm^-1; unscaled   107 cm^-1).  Shift is    23% ( 0.05 of a possible  0.20 A).
+Selected qc level 0 (1.65 kcal total) for mode   36 ( 1154 cm^-1; unscaled  1154 cm^-1).  Shift is    14% ( 0.01 of a possible  0.10 A).
+Selected qc level 0 (0.19 kcal total) for mode    6 (  130 cm^-1; unscaled   130 cm^-1).  Shift is     7% ( 0.01 of a possible  0.16 A).
+Selected qc level 2 (0.93 kcal total) for mode    6 (  130 cm^-1; unscaled   130 cm^-1).  Shift is    97% ( 0.34 of a possible  0.35 A).
+Selected qc level 0 (1.68 kcal total) for mode   37 ( 1177 cm^-1; unscaled  1177 cm^-1).  Shift is   -29% (-0.04 of a possible  0.13 A).
+Selected qc level 0 (1.81 kcal total) for mode   38 ( 1263 cm^-1; unscaled  1263 cm^-1).  Shift is    35% ( 0.04 of a possible  0.11 A).
+Selected qc level 0 (1.84 kcal total) for mode   39 ( 1287 cm^-1; unscaled  1287 cm^-1).  Shift is    90% ( 0.07 of a possible  0.08 A).
+Selected qc level 0 (1.94 kcal total) for mode   40 ( 1354 cm^-1; unscaled  1354 cm^-1).  Shift is    -9% (-0.01 of a possible  0.06 A).
+Selected qc level 0 (1.96 kcal total) for mode   41 ( 1374 cm^-1; unscaled  1374 cm^-1).  Shift is    -4% (-0.00 of a possible  0.08 A).
+Selected qc level 0 (2.07 kcal total) for mode   42 ( 1445 cm^-1; unscaled  1445 cm^-1).  Shift is   -43% (-0.03 of a possible  0.08 A).
+Selected qc level 0 (2.12 kcal total) for mode   43 ( 1481 cm^-1; unscaled  1481 cm^-1).  Shift is    80% ( 0.06 of a possible  0.08 A).
+Selected qc level 0 (2.16 kcal total) for mode   44 ( 1510 cm^-1; unscaled  1510 cm^-1).  Shift is    94% ( 0.05 of a possible  0.05 A).
+Selected qc level 0 (2.19 kcal total) for mode   45 ( 1530 cm^-1; unscaled  1530 cm^-1).  Shift is    57% ( 0.03 of a possible  0.05 A).
+Selected qc level 0 (2.27 kcal total) for mode   46 ( 1589 cm^-1; unscaled  1589 cm^-1).  Shift is   -29% (-0.01 of a possible  0.05 A).
+Selected qc level 0 (2.35 kcal total) for mode   47 ( 1642 cm^-1; unscaled  1642 cm^-1).  Shift is   -47% (-0.03 of a possible  0.06 A).
+Selected qc level 0 (2.45 kcal total) for mode   48 ( 1715 cm^-1; unscaled  1715 cm^-1).  Shift is   -52% (-0.07 of a possible  0.13 A).
+Selected qc level 0 (4.63 kcal total) for mode   49 ( 3236 cm^-1; unscaled  3236 cm^-1).  Shift is     7% ( 0.01 of a possible  0.10 A).
+Selected qc level 0 (4.65 kcal total) for mode   50 ( 3255 cm^-1; unscaled  3255 cm^-1).  Shift is   -65% (-0.06 of a possible  0.10 A).
+Selected qc level 0 (4.68 kcal total) for mode   51 ( 3277 cm^-1; unscaled  3277 cm^-1).  Shift is   -38% (-0.04 of a possible  0.10 A).
+Selected qc level 0 (4.90 kcal total) for mode   52 ( 3427 cm^-1; unscaled  3427 cm^-1).  Shift is    74% ( 0.07 of a possible  0.10 A).
+Selected qc level 0 (5.42 kcal total) for mode   53 ( 3790 cm^-1; unscaled  3790 cm^-1).  Shift is   -75% (-0.07 of a possible  0.09 A).
+Selected qc level 2 (1.17 kcal total) for mode    7 (  163 cm^-1; unscaled   163 cm^-1).  Shift is    93% ( 0.27 of a possible  0.29 A).
+Selected qc level 1 (0.70 kcal total) for mode    7 (  163 cm^-1; unscaled   163 cm^-1).  Shift is    78% ( 0.18 of a possible  0.23 A).
+Selected qc level 3 (0.72 kcal total) for mode    4 (   72 cm^-1; unscaled    72 cm^-1).  Shift is   -40% (-0.23 of a possible  0.56 A).
+Selected qc level 0 (0.15 kcal total) for mode    5 (  107 cm^-1; unscaled   107 cm^-1).  Shift is    43% ( 0.08 of a possible  0.20 A).
+Selected qc level 2 (1.27 kcal total) for mode    8 (  178 cm^-1; unscaled   178 cm^-1).  Shift is   -77% (-0.32 of a possible  0.41 A).
+Selected qc level 1 (0.76 kcal total) for mode    8 (  178 cm^-1; unscaled   178 cm^-1).  Shift is   -80% (-0.25 of a possible  0.32 A).
+Selected qc level 0 (0.29 kcal total) for mode    9 (  202 cm^-1; unscaled   202 cm^-1).  Shift is   -12% (-0.02 of a possible  0.14 A).
+Selected qc level 0 (0.31 kcal total) for mode   10 (  218 cm^-1; unscaled   218 cm^-1).  Shift is   -86% (-0.10 of a possible  0.11 A).
+Selected qc level 0 (0.35 kcal total) for mode   11 (  243 cm^-1; unscaled   243 cm^-1).  Shift is    76% ( 0.10 of a possible  0.14 A).
+Selected qc level 1 (0.56 kcal total) for mode    6 (  130 cm^-1; unscaled   130 cm^-1).  Shift is   -27% (-0.07 of a possible  0.27 A).
+Selected qc level 0 (0.36 kcal total) for mode   12 (  255 cm^-1; unscaled   255 cm^-1).  Shift is    36% ( 0.12 of a possible  0.34 A).
+Selected qc level 0 (0.39 kcal total) for mode   13 (  274 cm^-1; unscaled   274 cm^-1).  Shift is     7% ( 0.01 of a possible  0.12 A).
+Selected qc level 0 (0.48 kcal total) for mode   14 (  334 cm^-1; unscaled   334 cm^-1).  Shift is   -16% (-0.02 of a possible  0.10 A).
+Selected qc level 0 (0.50 kcal total) for mode   15 (  348 cm^-1; unscaled   348 cm^-1).  Shift is    13% ( 0.02 of a possible  0.11 A).
+Selected qc level 2 (1.44 kcal total) for mode    9 (  202 cm^-1; unscaled   202 cm^-1).  Shift is   -84% (-0.27 of a possible  0.32 A).
+Selected qc level 0 (0.53 kcal total) for mode   16 (  374 cm^-1; unscaled   374 cm^-1).  Shift is   -27% (-0.03 of a possible  0.13 A).
+Selected qc level 0 (0.31 kcal total) for mode   10 (  218 cm^-1; unscaled   218 cm^-1).  Shift is   -29% (-0.03 of a possible  0.11 A).
+Selected qc level 0 (0.54 kcal total) for mode   17 (  375 cm^-1; unscaled   375 cm^-1).  Shift is    22% ( 0.06 of a possible  0.26 A).
+Selected qc level 0 (0.63 kcal total) for mode   18 (  439 cm^-1; unscaled   439 cm^-1).  Shift is    59% ( 0.09 of a possible  0.16 A).
+Selected qc level 0 (0.68 kcal total) for mode   19 (  479 cm^-1; unscaled   479 cm^-1).  Shift is    97% ( 0.10 of a possible  0.10 A).
+Selected qc level 0 (0.73 kcal total) for mode   20 (  509 cm^-1; unscaled   509 cm^-1).  Shift is    50% ( 0.04 of a possible  0.09 A).
+Selected qc level 0 (0.78 kcal total) for mode   21 (  542 cm^-1; unscaled   542 cm^-1).  Shift is   -15% (-0.01 of a possible  0.09 A).
+Selected qc level 0 (0.88 kcal total) for mode   22 (  614 cm^-1; unscaled   614 cm^-1).  Shift is   -61% (-0.06 of a possible  0.10 A).
+Selected qc level 1 (0.70 kcal total) for mode    7 (  163 cm^-1; unscaled   163 cm^-1).  Shift is    61% ( 0.14 of a possible  0.23 A).
+Selected qc level 0 (0.93 kcal total) for mode   23 (  648 cm^-1; unscaled   648 cm^-1).  Shift is   -48% (-0.05 of a possible  0.09 A).
+Selected qc level 0 (0.98 kcal total) for mode   24 (  689 cm^-1; unscaled   689 cm^-1).  Shift is    19% ( 0.02 of a possible  0.09 A).
+Selected qc level 0 (1.04 kcal total) for mode   25 (  725 cm^-1; unscaled   725 cm^-1).  Shift is     7% ( 0.02 of a possible  0.21 A).
+Selected qc level 0 (1.06 kcal total) for mode   26 (  745 cm^-1; unscaled   745 cm^-1).  Shift is   -64% (-0.05 of a possible  0.08 A).
+Selected qc level 0 (1.07 kcal total) for mode   27 (  747 cm^-1; unscaled   747 cm^-1).  Shift is   -73% (-0.06 of a possible  0.08 A).
+Selected qc level 0 (1.11 kcal total) for mode   28 (  774 cm^-1; unscaled   774 cm^-1).  Shift is   -85% (-0.06 of a possible  0.07 A).
+Selected qc level 0 (1.15 kcal total) for mode   29 (  807 cm^-1; unscaled   807 cm^-1).  Shift is     3% ( 0.00 of a possible  0.16 A).
+Selected qc level 0 (1.19 kcal total) for mode   30 (  831 cm^-1; unscaled   831 cm^-1).  Shift is   -65% (-0.04 of a possible  0.06 A).
+Selected qc level 0 (1.34 kcal total) for mode   31 (  940 cm^-1; unscaled   940 cm^-1).  Shift is   -91% (-0.07 of a possible  0.08 A).
+Selected qc level 0 (1.36 kcal total) for mode   32 (  951 cm^-1; unscaled   951 cm^-1).  Shift is   -99% (-0.15 of a possible  0.15 A).
+Selected qc level 0 (1.42 kcal total) for mode   33 (  992 cm^-1; unscaled   992 cm^-1).  Shift is   -11% (-0.02 of a possible  0.16 A).
+Selected qc level 0 (1.46 kcal total) for mode   34 ( 1024 cm^-1; unscaled  1024 cm^-1).  Shift is   -84% (-0.05 of a possible  0.06 A).
+Selected qc level 2 (1.74 kcal total) for mode   11 (  243 cm^-1; unscaled   243 cm^-1).  Shift is   -70% (-0.21 of a possible  0.30 A).
+Selected qc level 0 (1.55 kcal total) for mode   35 ( 1082 cm^-1; unscaled  1082 cm^-1).  Shift is   -17% (-0.02 of a possible  0.12 A).
+Selected qc level 0 (0.36 kcal total) for mode   12 (  255 cm^-1; unscaled   255 cm^-1).  Shift is   -34% (-0.12 of a possible  0.34 A).
+Selected qc level 2 (1.27 kcal total) for mode    8 (  178 cm^-1; unscaled   178 cm^-1).  Shift is    73% ( 0.30 of a possible  0.41 A).
+Selected qc level 0 (1.65 kcal total) for mode   36 ( 1154 cm^-1; unscaled  1154 cm^-1).  Shift is    82% ( 0.08 of a possible  0.10 A).
+Selected qc level 0 (0.39 kcal total) for mode   13 (  274 cm^-1; unscaled   274 cm^-1).  Shift is     7% ( 0.01 of a possible  0.12 A).
+Selected qc level 0 (1.68 kcal total) for mode   37 ( 1177 cm^-1; unscaled  1177 cm^-1).  Shift is   -24% (-0.03 of a possible  0.13 A).
+Selected qc level 0 (0.48 kcal total) for mode   14 (  334 cm^-1; unscaled   334 cm^-1).  Shift is     4% ( 0.00 of a possible  0.10 A).
+Selected qc level 0 (1.81 kcal total) for mode   38 ( 1263 cm^-1; unscaled  1263 cm^-1).  Shift is   -68% (-0.07 of a possible  0.11 A).
+Selected qc level 0 (0.50 kcal total) for mode   15 (  348 cm^-1; unscaled   348 cm^-1).  Shift is   -10% (-0.01 of a possible  0.11 A).
+Selected qc level 0 (1.84 kcal total) for mode   39 ( 1287 cm^-1; unscaled  1287 cm^-1).  Shift is    53% ( 0.04 of a possible  0.08 A).
+Selected qc level 1 (0.87 kcal total) for mode    9 (  202 cm^-1; unscaled   202 cm^-1).  Shift is    32% ( 0.08 of a possible  0.25 A).
+Selected qc level 0 (0.53 kcal total) for mode   16 (  374 cm^-1; unscaled   374 cm^-1).  Shift is   -11% (-0.01 of a possible  0.13 A).
+Selected qc level 0 (0.31 kcal total) for mode   10 (  218 cm^-1; unscaled   218 cm^-1).  Shift is   -56% (-0.06 of a possible  0.11 A).
+Selected qc level 0 (1.94 kcal total) for mode   40 ( 1354 cm^-1; unscaled  1354 cm^-1).  Shift is    62% ( 0.04 of a possible  0.06 A).
+Selected qc level 0 (0.35 kcal total) for mode   11 (  243 cm^-1; unscaled   243 cm^-1).  Shift is   -42% (-0.06 of a possible  0.14 A).
+Selected qc level 0 (0.54 kcal total) for mode   17 (  375 cm^-1; unscaled   375 cm^-1).  Shift is    30% ( 0.08 of a possible  0.26 A).
+Selected qc level 0 (1.96 kcal total) for mode   41 ( 1374 cm^-1; unscaled  1374 cm^-1).  Shift is    79% ( 0.06 of a possible  0.08 A).
+Selected qc level 0 (0.63 kcal total) for mode   18 (  439 cm^-1; unscaled   439 cm^-1).  Shift is    86% ( 0.13 of a possible  0.16 A).
+Selected qc level 0 (2.07 kcal total) for mode   42 ( 1445 cm^-1; unscaled  1445 cm^-1).  Shift is   -89% (-0.07 of a possible  0.08 A).
+Selected qc level 0 (0.68 kcal total) for mode   19 (  479 cm^-1; unscaled   479 cm^-1).  Shift is    87% ( 0.09 of a possible  0.10 A).
+Selected qc level 0 (2.12 kcal total) for mode   43 ( 1481 cm^-1; unscaled  1481 cm^-1).  Shift is    65% ( 0.05 of a possible  0.08 A).
+Selected qc level 0 (0.73 kcal total) for mode   20 (  509 cm^-1; unscaled   509 cm^-1).  Shift is    -1% (-0.00 of a possible  0.09 A).
+Selected qc level 1 (1.09 kcal total) for mode   12 (  255 cm^-1; unscaled   255 cm^-1).  Shift is   -64% (-0.38 of a possible  0.59 A).
+Selected qc level 0 (2.16 kcal total) for mode   44 ( 1510 cm^-1; unscaled  1510 cm^-1).  Shift is   -80% (-0.04 of a possible  0.05 A).
+Selected qc level 0 (0.78 kcal total) for mode   21 (  542 cm^-1; unscaled   542 cm^-1).  Shift is   -88% (-0.08 of a possible  0.09 A).
+Selected qc level 0 (2.19 kcal total) for mode   45 ( 1530 cm^-1; unscaled  1530 cm^-1).  Shift is    31% ( 0.01 of a possible  0.05 A).
+Selected qc level 0 (0.88 kcal total) for mode   22 (  614 cm^-1; unscaled   614 cm^-1).  Shift is    40% ( 0.04 of a possible  0.10 A).
+Selected qc level 0 (2.27 kcal total) for mode   46 ( 1589 cm^-1; unscaled  1589 cm^-1).  Shift is    78% ( 0.04 of a possible  0.05 A).
+Selected qc level 0 (0.93 kcal total) for mode   23 (  648 cm^-1; unscaled   648 cm^-1).  Shift is   -26% (-0.02 of a possible  0.09 A).
+Selected qc level 0 (2.35 kcal total) for mode   47 ( 1642 cm^-1; unscaled  1642 cm^-1).  Shift is   -50% (-0.03 of a possible  0.06 A).
+Selected qc level 2 (1.96 kcal total) for mode   13 (  274 cm^-1; unscaled   274 cm^-1).  Shift is   -56% (-0.14 of a possible  0.26 A).
+Selected qc level 0 (0.98 kcal total) for mode   24 (  689 cm^-1; unscaled   689 cm^-1).  Shift is    19% ( 0.02 of a possible  0.09 A).
+Selected qc level 0 (0.48 kcal total) for mode   14 (  334 cm^-1; unscaled   334 cm^-1).  Shift is   -10% (-0.01 of a possible  0.10 A).
+Selected qc level 0 (2.45 kcal total) for mode   48 ( 1715 cm^-1; unscaled  1715 cm^-1).  Shift is    10% ( 0.01 of a possible  0.13 A).
+Selected qc level 0 (0.50 kcal total) for mode   15 (  348 cm^-1; unscaled   348 cm^-1).  Shift is   -86% (-0.10 of a possible  0.11 A).
+Selected qc level 0 (1.04 kcal total) for mode   25 (  725 cm^-1; unscaled   725 cm^-1).  Shift is   -44% (-0.09 of a possible  0.21 A).
+Selected qc level 0 (0.53 kcal total) for mode   16 (  374 cm^-1; unscaled   374 cm^-1).  Shift is    18% ( 0.02 of a possible  0.13 A).
+Selected qc level 0 (4.63 kcal total) for mode   49 ( 3236 cm^-1; unscaled  3236 cm^-1).  Shift is   -55% (-0.05 of a possible  0.10 A).
+Selected qc level 0 (0.54 kcal total) for mode   17 (  375 cm^-1; unscaled   375 cm^-1).  Shift is     9% ( 0.02 of a possible  0.26 A).
+Selected qc level 0 (1.06 kcal total) for mode   26 (  745 cm^-1; unscaled   745 cm^-1).  Shift is    27% ( 0.02 of a possible  0.08 A).
+Selected qc level 0 (0.63 kcal total) for mode   18 (  439 cm^-1; unscaled   439 cm^-1).  Shift is     6% ( 0.01 of a possible  0.16 A).
+Selected qc level 0 (4.65 kcal total) for mode   50 ( 3255 cm^-1; unscaled  3255 cm^-1).  Shift is   -50% (-0.05 of a possible  0.10 A).
+Selected qc level 0 (0.68 kcal total) for mode   19 (  479 cm^-1; unscaled   479 cm^-1).  Shift is    38% ( 0.04 of a possible  0.10 A).
+Selected qc level 0 (1.07 kcal total) for mode   27 (  747 cm^-1; unscaled   747 cm^-1).  Shift is   -98% (-0.08 of a possible  0.08 A).
+Selected qc level 0 (0.73 kcal total) for mode   20 (  509 cm^-1; unscaled   509 cm^-1).  Shift is    99% ( 0.09 of a possible  0.09 A).
+Selected qc level 0 (4.68 kcal total) for mode   51 ( 3277 cm^-1; unscaled  3277 cm^-1).  Shift is    14% ( 0.01 of a possible  0.10 A).
+Selected qc level 0 (0.78 kcal total) for mode   21 (  542 cm^-1; unscaled   542 cm^-1).  Shift is    63% ( 0.06 of a possible  0.09 A).
+Selected qc level 0 (1.11 kcal total) for mode   28 (  774 cm^-1; unscaled   774 cm^-1).  Shift is   -80% (-0.06 of a possible  0.07 A).
+Selected qc level 0 (0.88 kcal total) for mode   22 (  614 cm^-1; unscaled   614 cm^-1).  Shift is   -28% (-0.03 of a possible  0.10 A).
+Selected qc level 0 (4.90 kcal total) for mode   52 ( 3427 cm^-1; unscaled  3427 cm^-1).  Shift is    48% ( 0.05 of a possible  0.10 A).
+Selected qc level 0 (0.93 kcal total) for mode   23 (  648 cm^-1; unscaled   648 cm^-1).  Shift is   -65% (-0.06 of a possible  0.09 A).
+Selected qc level 0 (1.15 kcal total) for mode   29 (  807 cm^-1; unscaled   807 cm^-1).  Shift is   -74% (-0.12 of a possible  0.16 A).
+Selected qc level 0 (0.98 kcal total) for mode   24 (  689 cm^-1; unscaled   689 cm^-1).  Shift is   -73% (-0.06 of a possible  0.09 A).
+Selected qc level 0 (5.42 kcal total) for mode   53 ( 3790 cm^-1; unscaled  3790 cm^-1).  Shift is    97% ( 0.09 of a possible  0.09 A).
+Selected qc level 0 (1.04 kcal total) for mode   25 (  725 cm^-1; unscaled   725 cm^-1).  Shift is    -5% (-0.01 of a possible  0.21 A).
+Selected qc level 0 (1.19 kcal total) for mode   30 (  831 cm^-1; unscaled   831 cm^-1).  Shift is     1% ( 0.00 of a possible  0.06 A).
+Selected qc level 0 (1.06 kcal total) for mode   26 (  745 cm^-1; unscaled   745 cm^-1).  Shift is    -6% (-0.00 of a possible  0.08 A).
+Selected qc level 0 (1.34 kcal total) for mode   31 (  940 cm^-1; unscaled   940 cm^-1).  Shift is    31% ( 0.02 of a possible  0.08 A).
+Selected qc level 0 (1.07 kcal total) for mode   27 (  747 cm^-1; unscaled   747 cm^-1).  Shift is    31% ( 0.02 of a possible  0.08 A).
+Selected qc level 0 (1.36 kcal total) for mode   32 (  951 cm^-1; unscaled   951 cm^-1).  Shift is    10% ( 0.02 of a possible  0.15 A).
+Selected qc level 0 (1.11 kcal total) for mode   28 (  774 cm^-1; unscaled   774 cm^-1).  Shift is   -66% (-0.05 of a possible  0.07 A).
+Selected qc level 0 (1.42 kcal total) for mode   33 (  992 cm^-1; unscaled   992 cm^-1).  Shift is    35% ( 0.06 of a possible  0.16 A).
+Selected qc level 0 (1.15 kcal total) for mode   29 (  807 cm^-1; unscaled   807 cm^-1).  Shift is   -62% (-0.10 of a possible  0.16 A).
+Selected qc level 0 (1.46 kcal total) for mode   34 ( 1024 cm^-1; unscaled  1024 cm^-1).  Shift is   -71% (-0.05 of a possible  0.06 A).
+Selected qc level 0 (1.19 kcal total) for mode   30 (  831 cm^-1; unscaled   831 cm^-1).  Shift is    73% ( 0.04 of a possible  0.06 A).
+Selected qc level 0 (1.55 kcal total) for mode   35 ( 1082 cm^-1; unscaled  1082 cm^-1).  Shift is    51% ( 0.06 of a possible  0.12 A).
+Selected qc level 0 (1.34 kcal total) for mode   31 (  940 cm^-1; unscaled   940 cm^-1).  Shift is    19% ( 0.01 of a possible  0.08 A).
+Selected qc level 0 (1.65 kcal total) for mode   36 ( 1154 cm^-1; unscaled  1154 cm^-1).  Shift is    92% ( 0.09 of a possible  0.10 A).
+Selected qc level 0 (1.36 kcal total) for mode   32 (  951 cm^-1; unscaled   951 cm^-1).  Shift is    20% ( 0.03 of a possible  0.15 A).
+Selected qc level 0 (1.68 kcal total) for mode   37 ( 1177 cm^-1; unscaled  1177 cm^-1).  Shift is   -86% (-0.12 of a possible  0.13 A).
+Selected qc level 0 (1.42 kcal total) for mode   33 (  992 cm^-1; unscaled   992 cm^-1).  Shift is   -57% (-0.09 of a possible  0.16 A).
+Selected qc level 0 (1.81 kcal total) for mode   38 ( 1263 cm^-1; unscaled  1263 cm^-1).  Shift is    55% ( 0.06 of a possible  0.11 A).
+Selected qc level 0 (1.46 kcal total) for mode   34 ( 1024 cm^-1; unscaled  1024 cm^-1).  Shift is    48% ( 0.03 of a possible  0.06 A).
+Selected qc level 0 (1.84 kcal total) for mode   39 ( 1287 cm^-1; unscaled  1287 cm^-1).  Shift is    -1% (-0.00 of a possible  0.08 A).
+Selected qc level 0 (1.55 kcal total) for mode   35 ( 1082 cm^-1; unscaled  1082 cm^-1).  Shift is   -41% (-0.05 of a possible  0.12 A).
+Selected qc level 0 (1.94 kcal total) for mode   40 ( 1354 cm^-1; unscaled  1354 cm^-1).  Shift is   -71% (-0.04 of a possible  0.06 A).
+Selected qc level 0 (1.96 kcal total) for mode   41 ( 1374 cm^-1; unscaled  1374 cm^-1).  Shift is   -13% (-0.01 of a possible  0.08 A).
+Selected qc level 0 (2.07 kcal total) for mode   42 ( 1445 cm^-1; unscaled  1445 cm^-1).  Shift is    -6% (-0.00 of a possible  0.08 A).
+Selected qc level 0 (2.12 kcal total) for mode   43 ( 1481 cm^-1; unscaled  1481 cm^-1).  Shift is     7% ( 0.01 of a possible  0.08 A).
+Selected qc level 0 (2.16 kcal total) for mode   44 ( 1510 cm^-1; unscaled  1510 cm^-1).  Shift is   -58% (-0.03 of a possible  0.05 A).
+Selected qc level 0 (2.19 kcal total) for mode   45 ( 1530 cm^-1; unscaled  1530 cm^-1).  Shift is    34% ( 0.02 of a possible  0.05 A).
+Selected qc level 0 (2.27 kcal total) for mode   46 ( 1589 cm^-1; unscaled  1589 cm^-1).  Shift is    29% ( 0.01 of a possible  0.05 A).
+Selected qc level 0 (2.35 kcal total) for mode   47 ( 1642 cm^-1; unscaled  1642 cm^-1).  Shift is   -57% (-0.03 of a possible  0.06 A).
+Selected qc level 1 (4.95 kcal total) for mode   36 ( 1154 cm^-1; unscaled  1154 cm^-1).  Shift is   -79% (-0.14 of a possible  0.17 A).
+Selected qc level 0 (2.45 kcal total) for mode   48 ( 1715 cm^-1; unscaled  1715 cm^-1).  Shift is   -45% (-0.06 of a possible  0.13 A).
+Selected qc level 0 (1.68 kcal total) for mode   37 ( 1177 cm^-1; unscaled  1177 cm^-1).  Shift is    56% ( 0.07 of a possible  0.13 A).
+Selected qc level 0 (4.63 kcal total) for mode   49 ( 3236 cm^-1; unscaled  3236 cm^-1).  Shift is    18% ( 0.02 of a possible  0.10 A).
+Selected qc level 0 (1.81 kcal total) for mode   38 ( 1263 cm^-1; unscaled  1263 cm^-1).  Shift is   -91% (-0.10 of a possible  0.11 A).
+Selected qc level 0 (4.65 kcal total) for mode   50 ( 3255 cm^-1; unscaled  3255 cm^-1).  Shift is   -37% (-0.04 of a possible  0.10 A).
+Selected qc level 0 (1.84 kcal total) for mode   39 ( 1287 cm^-1; unscaled  1287 cm^-1).  Shift is    27% ( 0.02 of a possible  0.08 A).
+Selected qc level 0 (4.68 kcal total) for mode   51 ( 3277 cm^-1; unscaled  3277 cm^-1).  Shift is    29% ( 0.03 of a possible  0.10 A).
+Selected qc level 0 (1.94 kcal total) for mode   40 ( 1354 cm^-1; unscaled  1354 cm^-1).  Shift is    38% ( 0.02 of a possible  0.06 A).
+Selected qc level 0 (4.90 kcal total) for mode   52 ( 3427 cm^-1; unscaled  3427 cm^-1).  Shift is    60% ( 0.06 of a possible  0.10 A).
+Selected qc level 0 (1.96 kcal total) for mode   41 ( 1374 cm^-1; unscaled  1374 cm^-1).  Shift is    -8% (-0.01 of a possible  0.08 A).
+Selected qc level 0 (5.42 kcal total) for mode   53 ( 3790 cm^-1; unscaled  3790 cm^-1).  Shift is     5% ( 0.00 of a possible  0.09 A).
+Selected qc level 0 (2.07 kcal total) for mode   42 ( 1445 cm^-1; unscaled  1445 cm^-1).  Shift is   -49% (-0.04 of a possible  0.08 A).
+Selected qc level 0 (2.12 kcal total) for mode   43 ( 1481 cm^-1; unscaled  1481 cm^-1).  Shift is   -23% (-0.02 of a possible  0.08 A).
+Selected qc level 0 (2.16 kcal total) for mode   44 ( 1510 cm^-1; unscaled  1510 cm^-1).  Shift is    91% ( 0.05 of a possible  0.05 A).
+Selected qc level 0 (2.19 kcal total) for mode   45 ( 1530 cm^-1; unscaled  1530 cm^-1).  Shift is    20% ( 0.01 of a possible  0.05 A).
+Selected qc level 0 (2.27 kcal total) for mode   46 ( 1589 cm^-1; unscaled  1589 cm^-1).  Shift is   -16% (-0.01 of a possible  0.05 A).
+Selected qc level 0 (2.35 kcal total) for mode   47 ( 1642 cm^-1; unscaled  1642 cm^-1).  Shift is    50% ( 0.03 of a possible  0.06 A).
+Selected qc level 0 (2.45 kcal total) for mode   48 ( 1715 cm^-1; unscaled  1715 cm^-1).  Shift is    52% ( 0.07 of a possible  0.13 A).
+Selected qc level 0 (4.63 kcal total) for mode   49 ( 3236 cm^-1; unscaled  3236 cm^-1).  Shift is   -13% (-0.01 of a possible  0.10 A).
+Selected qc level 0 (4.65 kcal total) for mode   50 ( 3255 cm^-1; unscaled  3255 cm^-1).  Shift is   -22% (-0.02 of a possible  0.10 A).
+Selected qc level 0 (4.68 kcal total) for mode   51 ( 3277 cm^-1; unscaled  3277 cm^-1).  Shift is    78% ( 0.08 of a possible  0.10 A).
+Selected qc level 0 (4.90 kcal total) for mode   52 ( 3427 cm^-1; unscaled  3427 cm^-1).  Shift is    50% ( 0.05 of a possible  0.10 A).
+Selected qc level 0 (5.42 kcal total) for mode   53 ( 3790 cm^-1; unscaled  3790 cm^-1).  Shift is    -3% (-0.00 of a possible  0.09 A).
+Desired potential energy is -1277.30242421 hartree (21.8465 kcal extra).
+Desired potential energy is -1277.30183777 hartree (22.2145 kcal extra).
+Desired potential energy is -1277.29078983 hartree (29.1471 kcal extra).
+Desired potential energy is -1277.30451639 hartree (20.5336 kcal extra).
+Initialization passed! (Deviation was 0.00008% = -0.63 kcal, -1277.3018 desired PE in hartree, -1277.3028 actual, 4.0 kcal tolerance)
+Initialization passed! (Deviation was 0.00036% = 2.92 kcal, -1277.3024 desired PE in hartree, -1277.2978 actual, 4.0 kcal tolerance)
+Serializing...Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0003.chk.
+done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0002.chk.
+Initialization passed! (Deviation was 0.00005% = 0.41 kcal, -1277.3045 desired PE in hartree, -1277.3039 actual, 4.0 kcal tolerance)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0000.chk.
+Initialization passed! (Deviation was 0.00013% = 1.06 kcal, -1277.2908 desired PE in hartree, -1277.2891 actual, 4.0 kcal tolerance)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0001.chk.
+Forward point 1 of 500 (TE = -1277.19837283 hartree, eval time = 120.1)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0003.chk.
+Forward point 1 of 500 (TE = -1277.21152146 hartree, eval time = 119.4)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0001.chk.
+Forward point 1 of 500 (TE = -1277.21467129 hartree, eval time = 184.8)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0002.chk.
+Forward point 1 of 500 (TE = -1277.20412862 hartree, eval time = 192.0)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0000.chk.
+Forward point 2 of 500 (TE = -1277.19654871 hartree, eval time = 130.8)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0003.chk.
+Forward point 2 of 500 (TE = -1277.21056568 hartree, eval time = 135.9)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0001.chk.
+Forward point 2 of 500 (TE = -1277.21403487 hartree, eval time = 131.1)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0002.chk.
+Forward point 2 of 500 (TE = -1277.20272569 hartree, eval time = 136.7)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0000.chk.
+Forward point 3 of 500 (TE = -1277.19377085 hartree, eval time = 130.7)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0003.chk.
+Forward point 3 of 500 (TE = -1277.20969040 hartree, eval time = 140.0)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0001.chk.
+Forward point 3 of 500 (TE = -1277.21506777 hartree, eval time = 130.2)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0002.chk.
+Forward point 3 of 500 (TE = -1277.20275370 hartree, eval time = 133.5)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0000.chk.
+Forward point 4 of 500 (TE = -1277.21036181 hartree, eval time = 122.1)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0001.chk.
+Forward point 4 of 500 (TE = -1277.21650985 hartree, eval time = 114.0)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0002.chk.
+Forward point 4 of 500 (TE = -1277.19718740 hartree, eval time = 186.1)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0003.chk.
+Forward point 4 of 500 (TE = -1277.20441589 hartree, eval time = 194.7)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0000.chk.
+Forward point 5 of 500 (TE = -1277.21159178 hartree, eval time = 128.4)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0001.chk.
+Forward point 5 of 500 (TE = -1277.19760377 hartree, eval time = 117.9)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0003.chk.
+Forward point 5 of 500 (TE = -1277.21639682 hartree, eval time = 167.0)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0002.chk.
+Forward point 6 of 500 (TE = -1277.21181477 hartree, eval time = 134.2)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0001.chk.
+Forward point 6 of 500 (TE = -1277.19597531 hartree, eval time = 119.1)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0003.chk.
+Forward point 5 of 500 (TE = -1277.20582471 hartree, eval time = 163.7)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0000.chk.
+Forward point 6 of 500 (TE = -1277.21480738 hartree, eval time = 128.7)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0002.chk.
+Forward point 7 of 500 (TE = -1277.21042624 hartree, eval time = 128.1)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0001.chk.
+Forward point 7 of 500 (TE = -1277.19483616 hartree, eval time = 133.4)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0003.chk.
+Forward point 6 of 500 (TE = -1277.20441112 hartree, eval time = 129.4)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0000.chk.
+Forward point 7 of 500 (TE = -1277.21493688 hartree, eval time = 128.6)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0002.chk.
+Forward point 8 of 500 (TE = -1277.20912569 hartree, eval time = 136.7)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0001.chk.
+Forward point 7 of 500 (TE = -1277.20238082 hartree, eval time = 125.8)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0000.chk.
+Forward point 8 of 500 (TE = -1277.19458920 hartree, eval time = 146.8)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0003.chk.
+Forward point 8 of 500 (TE = -1277.21552289 hartree, eval time = 132.0)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0002.chk.
+Forward point 9 of 500 (TE = -1277.21102211 hartree, eval time = 120.9)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0001.chk.
+Forward point 9 of 500 (TE = -1277.19533129 hartree, eval time = 128.6)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0003.chk.
+Forward point 8 of 500 (TE = -1277.20391933 hartree, eval time = 161.0)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0000.chk.
+Forward point 9 of 500 (TE = -1277.21627429 hartree, eval time = 127.7)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0002.chk.
+Forward point 10 of 500 (TE = -1277.21177977 hartree, eval time = 125.0)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0001.chk.
+Forward point 10 of 500 (TE = -1277.19713446 hartree, eval time = 130.9)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0003.chk.
+Forward point 9 of 500 (TE = -1277.20501656 hartree, eval time = 133.5)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0000.chk.
+Forward point 10 of 500 (TE = -1277.21587016 hartree, eval time = 130.7)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0002.chk.
+Forward point 11 of 500 (TE = -1277.21109083 hartree, eval time = 127.6)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0001.chk.
+Forward point 11 of 500 (TE = -1277.19780067 hartree, eval time = 134.1)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0003.chk.
+Forward point 10 of 500 (TE = -1277.20459272 hartree, eval time = 126.5)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0000.chk.
+Forward point 11 of 500 (TE = -1277.21500930 hartree, eval time = 128.8)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0002.chk.
+Forward point 12 of 500 (TE = -1277.19515279 hartree, eval time = 117.4)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0003.chk.
+Forward point 11 of 500 (TE = -1277.20383871 hartree, eval time = 109.8)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0000.chk.
+Forward point 12 of 500 (TE = -1277.21023075 hartree, eval time = 182.3)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0001.chk.
+Forward point 12 of 500 (TE = -1277.21453118 hartree, eval time = 193.6)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0002.chk.
+Forward point 13 of 500 (TE = -1277.19541510 hartree, eval time = 125.2)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0003.chk.
+Forward point 13 of 500 (TE = -1277.20978400 hartree, eval time = 117.5)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0001.chk.
+Forward point 12 of 500 (TE = -1277.20302629 hartree, eval time = 164.5)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0000.chk.
+Forward point 13 of 500 (TE = -1277.21557088 hartree, eval time = 126.7)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0002.chk.
+Forward point 14 of 500 (TE = -1277.21053855 hartree, eval time = 122.6)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0001.chk.
+Forward point 14 of 500 (TE = -1277.19685648 hartree, eval time = 140.1)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0003.chk.
+Forward point 13 of 500 (TE = -1277.20315926 hartree, eval time = 128.0)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0000.chk.
+Forward point 14 of 500 (TE = -1277.21587696 hartree, eval time = 131.8)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0002.chk.
+Forward point 15 of 500 (TE = -1277.21165897 hartree, eval time = 122.7)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0001.chk.
+Forward point 15 of 500 (TE = -1277.19692786 hartree, eval time = 148.9)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0003.chk.
+Forward point 14 of 500 (TE = -1277.20513890 hartree, eval time = 119.6)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0000.chk.
+Forward point 15 of 500 (TE = -1277.21563741 hartree, eval time = 132.9)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0002.chk.
+Forward point 16 of 500 (TE = -1277.21150538 hartree, eval time = 118.9)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0001.chk.
+Forward point 16 of 500 (TE = -1277.19591122 hartree, eval time = 125.3)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0003.chk.
+Forward point 15 of 500 (TE = -1277.20495359 hartree, eval time = 156.7)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0000.chk.
+Forward point 17 of 500 (TE = -1277.21056756 hartree, eval time = 123.2)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0001.chk.
+Forward point 16 of 500 (TE = -1277.21616039 hartree, eval time = 137.8)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0002.chk.
+Forward point 17 of 500 (TE = -1277.19507039 hartree, eval time = 130.7)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0003.chk.
+Forward point 16 of 500 (TE = -1277.20336100 hartree, eval time = 127.4)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0000.chk.
+Forward point 18 of 500 (TE = -1277.21044265 hartree, eval time = 127.1)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0001.chk.
+Forward point 17 of 500 (TE = -1277.21548459 hartree, eval time = 129.1)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0002.chk.
+Forward point 18 of 500 (TE = -1277.19501444 hartree, eval time = 154.0)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0003.chk.
+Forward point 17 of 500 (TE = -1277.20486376 hartree, eval time = 124.5)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0000.chk.
+Forward point 19 of 500 (TE = -1277.21087533 hartree, eval time = 127.0)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0001.chk.
+Forward point 18 of 500 (TE = -1277.21468746 hartree, eval time = 135.4)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0002.chk.
+Forward point 19 of 500 (TE = -1277.19594815 hartree, eval time = 133.7)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0003.chk.
+Forward point 18 of 500 (TE = -1277.20368637 hartree, eval time = 139.3)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0000.chk.
+Forward point 20 of 500 (TE = -1277.21119126 hartree, eval time = 130.3)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0001.chk.
+Forward point 19 of 500 (TE = -1277.21525896 hartree, eval time = 133.8)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0002.chk.
+Forward point 20 of 500 (TE = -1277.19684825 hartree, eval time = 124.7)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0003.chk.
+Forward point 19 of 500 (TE = -1277.20344710 hartree, eval time = 121.6)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0000.chk.
+Forward point 21 of 500 (TE = -1277.21080718 hartree, eval time = 121.5)
+Forward point 20 of 500 (TE = -1277.21585486 hartree, eval time = 131.6)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0002.chk.
+Forward point 21 of 500 (TE = -1277.19593673 hartree, eval time = 124.6)
+Forward point 22 of 500 (TE = -1277.21030842 hartree, eval time = 115.4)
+Forward point 21 of 500 (TE = -1277.21578823 hartree, eval time = 140.8)
+Forward point 20 of 500 (TE = -1277.20402968 hartree, eval time = 209.9)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0000.chk.
+Forward point 22 of 500 (TE = -1277.19725293 hartree, eval time = 118.1)
+Forward point 23 of 500 (TE = -1277.21017814 hartree, eval time = 129.2)
+Forward point 21 of 500 (TE = -1277.20407168 hartree, eval time = 121.7)
+Forward point 22 of 500 (TE = -1277.21533438 hartree, eval time = 128.8)
+Forward point 23 of 500 (TE = -1277.19603347 hartree, eval time = 130.1)
+Forward point 24 of 500 (TE = -1277.21097802 hartree, eval time = 129.1)
+Forward point 22 of 500 (TE = -1277.20401786 hartree, eval time = 122.6)
+Forward point 23 of 500 (TE = -1277.21450760 hartree, eval time = 130.0)
+Forward point 24 of 500 (TE = -1277.19538114 hartree, eval time = 124.9)
+Forward point 25 of 500 (TE = -1277.21067920 hartree, eval time = 128.1)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0001.chk.
+Forward point 23 of 500 (TE = -1277.20415194 hartree, eval time = 125.8)
+Forward point 24 of 500 (TE = -1277.21515763 hartree, eval time = 128.8)
+Forward point 25 of 500 (TE = -1277.19642185 hartree, eval time = 132.8)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0003.chk.
+Forward point 26 of 500 (TE = -1277.21020693 hartree, eval time = 127.3)
+Forward point 24 of 500 (TE = -1277.20404634 hartree, eval time = 126.7)
+Forward point 25 of 500 (TE = -1277.21702052 hartree, eval time = 128.8)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0002.chk.
+Forward point 26 of 500 (TE = -1277.19601794 hartree, eval time = 138.3)
+Forward point 27 of 500 (TE = -1277.21224485 hartree, eval time = 132.3)
+Forward point 25 of 500 (TE = -1277.20322652 hartree, eval time = 125.7)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0000.chk.
+Forward point 26 of 500 (TE = -1277.21531796 hartree, eval time = 127.9)
+Forward point 27 of 500 (TE = -1277.19549434 hartree, eval time = 124.5)
+Forward point 28 of 500 (TE = -1277.21153204 hartree, eval time = 130.1)
+Forward point 26 of 500 (TE = -1277.20486348 hartree, eval time = 127.7)
+Forward point 27 of 500 (TE = -1277.21558241 hartree, eval time = 133.6)
+Forward point 29 of 500 (TE = -1277.20946712 hartree, eval time = 113.6)
+Forward point 28 of 500 (TE = -1277.19587673 hartree, eval time = 178.3)
+Forward point 27 of 500 (TE = -1277.20543370 hartree, eval time = 131.7)
+Forward point 28 of 500 (TE = -1277.21508237 hartree, eval time = 131.8)
+Forward point 30 of 500 (TE = -1277.21069965 hartree, eval time = 128.5)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0001.chk.
+Forward point 29 of 500 (TE = -1277.19572593 hartree, eval time = 122.6)
+Forward point 28 of 500 (TE = -1277.20367468 hartree, eval time = 129.3)
+Forward point 29 of 500 (TE = -1277.21476401 hartree, eval time = 124.2)
+Forward point 31 of 500 (TE = -1277.21144274 hartree, eval time = 137.0)
+Forward point 30 of 500 (TE = -1277.19531358 hartree, eval time = 127.8)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0003.chk.
+Forward point 29 of 500 (TE = -1277.20233563 hartree, eval time = 126.1)
+Forward point 30 of 500 (TE = -1277.21620760 hartree, eval time = 121.6)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0002.chk.
+Forward point 32 of 500 (TE = -1277.21142117 hartree, eval time = 121.4)
+Forward point 31 of 500 (TE = -1277.19674228 hartree, eval time = 126.7)
+Forward point 31 of 500 (TE = -1277.21643248 hartree, eval time = 119.0)
+Forward point 30 of 500 (TE = -1277.20362311 hartree, eval time = 155.8)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0000.chk.
+Forward point 33 of 500 (TE = -1277.21131980 hartree, eval time = 119.5)
+Forward point 32 of 500 (TE = -1277.19733708 hartree, eval time = 128.4)
+Forward point 32 of 500 (TE = -1277.21462548 hartree, eval time = 131.0)
+Forward point 31 of 500 (TE = -1277.20470223 hartree, eval time = 120.8)
+Forward point 34 of 500 (TE = -1277.21052328 hartree, eval time = 120.6)
+Forward point 33 of 500 (TE = -1277.19663689 hartree, eval time = 129.5)
+Forward point 33 of 500 (TE = -1277.21451385 hartree, eval time = 124.0)
+Forward point 32 of 500 (TE = -1277.20513079 hartree, eval time = 133.0)
+Forward point 35 of 500 (TE = -1277.20896912 hartree, eval time = 120.9)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0001.chk.
+Forward point 34 of 500 (TE = -1277.19436596 hartree, eval time = 129.6)
+Forward point 34 of 500 (TE = -1277.21631754 hartree, eval time = 122.8)
+Forward point 36 of 500 (TE = -1277.21093433 hartree, eval time = 118.6)
+Forward point 33 of 500 (TE = -1277.20381396 hartree, eval time = 153.3)
+Forward point 35 of 500 (TE = -1277.19569376 hartree, eval time = 126.2)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0003.chk.
+Forward point 35 of 500 (TE = -1277.21563338 hartree, eval time = 124.8)
+Serializing...done.  Saved to /net/fs001.hsf.cluster.pssclabs.com/home/kshare/Jprogdyn/Jprog2/Jprogdyn/checkpoints/SNAr_tutorial_0002.chk.
+Forward point 34 of 500 (TE = -1277.20247114 hartree, eval time = 127.3)
+Forward point 37 of 500 (TE = -1277.21218173 hartree, eval time = 143.7)
+Forward point 36 of 500 (TE = -1277.19687660 hartree, eval time = 127.9)
